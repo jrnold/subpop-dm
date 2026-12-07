@@ -1,0 +1,1490 @@
+# Near-duplicate ATP questions across families (ids are survey:wave:qkey). Candidates
+# from embedding similarity >= 0.90 with similar options; judged by Claude Haiku agents,
+# 'unsure' pairs reviewed by hand. The splits stage merges the families of 'same' pairs.
+- a: ATP:104:ADMISSION_a_W104
+  b: ATP:118:ADMISSIONS_MOD_a_W118
+  verdict: same
+  similarity: 0.958
+  note: Same item (race or ethnicity) in college admissions factors; lead-in differs
+  reviewed: false
+- a: ATP:104:ADMISSION_b_W104
+  b: ATP:118:ADMISSIONS_MOD_b_W118
+  verdict: same
+  similarity: 0.954
+  note: Same item (gender) in college admissions factors; lead-in differs
+  reviewed: false
+- a: ATP:104:ADMISSION_d_W104
+  b: ATP:118:ADMISSIONS_MOD_c_W118
+  verdict: same
+  similarity: 0.953
+  note: Same item (athletic ability) in college admissions factors; lead-in differs
+  reviewed: false
+- a: ATP:104:ADMISSION_f_W104
+  b: ATP:118:ADMISSIONS_MOD_e_W118
+  verdict: same
+  similarity: 0.953
+  note: Same item (standardized test scores) in college admissions factors; wording differs slightly
+  reviewed: false
+- a: ATP:104:ADMISSION_g_W104
+  b: ATP:118:ADMISSIONS_MOD_d_W118
+  verdict: same
+  similarity: 0.954
+  note: Same item (high school grades) in college admissions factors; lead-in differs
+  reviewed: false
+- a: ATP:104:ISSUECONG_FP_W104
+  b: ATP:153:ISSUEPRES_FP_W153
+  verdict: same
+  similarity: 0.959
+  note: Unsure, merged by review rule (2026-11-29). Foreign policy importance, but 2022 congressional
+    vs 2024 presidential election (different election)
+  reviewed: true
+- a: ATP:105:INTTHREAT_CLIMATECHANGE_W105
+  b: ATP:166:INTTHREAT_BATT2_CLIMATECHANGE_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (global climate change) in a different wave.
+  reviewed: false
+- a: ATP:105:INTTHREAT_DISEASE_W105
+  b: ATP:166:INTTHREAT_BATT2_DISEASE_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (infectious diseases) in a different wave.
+  reviewed: false
+- a: ATP:105:INTTHREAT_ECONCONDITION_W105
+  b: ATP:166:INTTHREAT_BATT2_ECONCONDITION_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (global economy) in a different wave.
+  reviewed: false
+- a: ATP:105:INTTHREAT_MISINFO_W105
+  b: ATP:166:INTTHREAT_BATT2_MISINFO_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (false information online) in a different wave.
+  reviewed: false
+- a: ATP:105:PARTYFAV_DEM_W105
+  b: ATP:149:INSTFAV_DEM_W149
+  verdict: same
+  similarity: 1.0
+  note: Identical Democratic Party item in another wave
+  reviewed: false
+- a: ATP:105:PARTYFAV_DEM_W105
+  b: ATP:167:INSTFAV_DEM_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Democratic Party) in other waves.
+  reviewed: false
+- a: ATP:105:PARTYFAV_REP_W105
+  b: ATP:149:INSTFAV_REP_W149
+  verdict: same
+  similarity: 1.0
+  note: Identical Republican Party item in another wave
+  reviewed: false
+- a: ATP:105:PARTYFAV_REP_W105
+  b: ATP:167:INSTFAV_REP_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Republican Party) in other waves.
+  reviewed: false
+- a: ATP:106:MORALISSUE_d_W106
+  b: ATP:166:MORAL_ALCOHOL_W166
+  verdict: same
+  similarity: 1.0
+  note: Identical question text and options.
+  reviewed: false
+- a: ATP:107:CONF2_a_W107
+  b: ATP:161:CONF2_APPNT_W161
+  verdict: same
+  similarity: 0.999
+  note: Presidential appointees overseeing agencies; same group, wording differs
+  reviewed: false
+- a: ATP:107:CONF2_b_W107
+  b: ATP:161:CONF2_CAREER_W161
+  verdict: same
+  similarity: 0.989
+  note: Career employees not appointed by president; same group, wording differs
+  reviewed: false
+- a: ATP:107:FEDSTATE_FED_W107
+  b: ATP:161:FEDSTATE_FED2_W161
+  verdict: same
+  similarity: 0.978
+  note: Federal government overreach on issues left to states; reworded (setting policies vs doing too
+    much)
+  reviewed: false
+- a: ATP:107:UA_APPDIS_b_W107
+  b: ATP:149:UA_APPDIS_MIL_W149
+  verdict: same
+  similarity: 0.99
+  note: Same item (sending military equipment and weapons to Ukraine) with wording and tense change
+  reviewed: false
+- a: ATP:107:UA_CONC_b_W107
+  b: ATP:166:UA_CONC_DFT_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (Ukraine taken over by Russia) in other waves.
+  reviewed: false
+- a: ATP:107:UA_CONC_d_W107
+  b: ATP:149:UA_CONC_INVD_W149
+  verdict: same
+  similarity: 1.0
+  note: Identical grid item (Russia invading other countries) in other waves
+  reviewed: false
+- a: ATP:107:UA_CONC_d_W107
+  b: ATP:166:UA_CONC_INVD_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (Russia invading other countries) in other waves.
+  reviewed: false
+- a: ATP:108:COVIDEGFP_a_W108
+  b: ATP:158:COVIDEGFPX_a_W158
+  verdict: same
+  similarity: 0.96
+  note: Same rating of the same object; 'Looking back ... did' vs 'is doing' and 'COVID-19 pandemic' vs
+    'coronavirus outbreak' are wording only.
+  reviewed: false
+- a: ATP:108:COVIDEGFP_b_W108
+  b: ATP:158:COVIDEGFPX_b_W158
+  verdict: same
+  similarity: 0.964
+  note: Same rating of the same object; retrospective 'Looking back' lead-in and 'COVID-19 pandemic' vs
+    'coronavirus outbreak' are wording only.
+  reviewed: false
+- a: ATP:108:COVIDEGFP_d_W108
+  b: ATP:158:COVIDEGFPX_d_W158
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only. W114 drops the CDC parenthetical.
+  reviewed: false
+- a: ATP:108:COVIDEGFP_g_W108
+  b: ATP:158:COVIDEGFPX_g_W158
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only.
+  reviewed: false
+- a: ATP:108:EN1_W108
+  b: ATP:169:EN1F2MOD2_W169
+  verdict: same
+  similarity: 0.995
+  note: Unsure, merged by review rule (2026-11-29). same pair; hydrogen dropped in query (same-pair match),
+    EN1 options say "developing alternative sources" (borderline)
+  reviewed: true
+- a: ATP:108:EN1_W108
+  b: ATP:169:EN1F2MOD_W169
+  verdict: same
+  similarity: 0.995
+  note: same renewables vs fossil pair; lead-in and option wording differ slightly
+  reviewed: false
+- a: ATP:109:TRANSGEND13_W109
+  b: ATP:109:TRANSGEND14_W109
+  verdict: same
+  similarity: 0.938
+  note: Unsure, merged by review rule (2026-11-29). Government documents (passports, licenses) vs any
+    form or online profile; object scope differs
+  reviewed: true
+- a: ATP:109:TRANSGEND1_W109
+  b: ATP:163:TRANGEND1MOD_W163
+  verdict: same
+  similarity: 1.0
+  note: Same statement pair; 'sex at birth' vs 'sex they were assigned at birth'
+  reviewed: false
+- a: ATP:110:ECONCONC_ENG_W110
+  b: ATP:116:ECONCONC_ENG2_W116
+  verdict: same
+  similarity: 0.989
+  note: Gasoline and energy prices; wording differs only slightly
+  reviewed: false
+- a: ATP:110:ECONCONC_ENG_W110
+  b: ATP:120:ECONCONC_ENG2_W120
+  verdict: same
+  similarity: 0.989
+  note: Gasoline and energy prices; wording differs slightly
+  reviewed: false
+- a: ATP:110:ECONCONC_ENG_W110
+  b: ATP:140:ECONCONC_ENG2_W140
+  verdict: same
+  similarity: 0.989
+  note: Same gasoline and energy price concern; 'rising prices' vs 'the price of' wording.
+  reviewed: false
+- a: ATP:110:ECONCONC_ENG_W110
+  b: ATP:167:ECONCONC_ENG2_W167
+  verdict: same
+  similarity: 0.989
+  note: '"Price of gasoline and energy" vs "Rising prices for gasoline and energy": same concern, reworded.'
+  reviewed: false
+- a: ATP:110:ECONCONC_INFL_W110
+  b: ATP:167:ECONCONC_PRICE_W167
+  verdict: same
+  similarity: 0.984
+  note: '"Price of food and consumer goods" vs "Rising prices for food and consumer goods": same concern,
+    reworded.'
+  reviewed: false
+- a: ATP:110:INSTFAV_a_W110
+  b: ATP:149:INSTFAV_REP_W149
+  verdict: same
+  similarity: 1.0
+  note: Same item (Republican Party), same question and options
+  reviewed: false
+- a: ATP:110:INSTFAV_b_W110
+  b: ATP:149:INSTFAV_DEM_W149
+  verdict: same
+  similarity: 1.0
+  note: Same item (Democratic Party), same question and options
+  reviewed: false
+- a: ATP:110:INSTFAV_b_W110
+  b: ATP:167:INSTFAV_DEM_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Democratic Party) in other waves.
+  reviewed: false
+- a: ATP:112:GROUP_TRUST_a_W112
+  b: ATP:85:SOURCESKEP2_e_W85
+  verdict: same
+  similarity: 0.96
+  note: Same national news organizations item; query adds a 'political news' lead-in only
+  reviewed: false
+- a: ATP:112:GROUP_TRUST_d_W112
+  b: ATP:85:SOURCESKEP2_d_W85
+  verdict: same
+  similarity: 0.933
+  note: Same social-media trust item; query adds a 'political news' lead-in only
+  reviewed: false
+- a: ATP:113:BIDENDESC_MENT_W113
+  b: ATP:149:BIDENDESC_MNSHRP_W149
+  verdict: same
+  similarity: 1.0
+  note: Same trait item (Biden mentally sharp) in other waves; last option label reworded.
+  reviewed: false
+- a: ATP:113:INSTFAV_c_W113
+  b: ATP:167:INSTFAV_CONG_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Congress) in other waves.
+  reviewed: false
+- a: ATP:113:INSTFAV_d_W113
+  b: ATP:149:INSTFAV_COURT_W149
+  verdict: same
+  similarity: 1.0
+  note: Same item (Supreme Court), same question and options
+  reviewed: false
+- a: ATP:113:INSTFAV_d_W113
+  b: ATP:167:INSTFAV_COURT_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Supreme Court) in other waves.
+  reviewed: false
+- a: ATP:113:NATIVITY1_W113
+  b: ATP:151:NATIVITY_W151
+  verdict: same
+  similarity: 0.979
+  note: Same nativity recode; only option wording differs
+  reviewed: false
+- a: ATP:114:COVIDEGFP_a_W114
+  b: ATP:158:COVIDEGFPX_a_W158
+  verdict: same
+  similarity: 0.96
+  note: Same rating of the same object; 'Looking back ... did' vs 'is doing' and 'COVID-19 pandemic' vs
+    'coronavirus outbreak' are wording only.
+  reviewed: false
+- a: ATP:114:COVIDEGFP_b_W114
+  b: ATP:158:COVIDEGFPX_b_W158
+  verdict: same
+  similarity: 0.964
+  note: Same rating of the same object; retrospective 'Looking back' lead-in and 'COVID-19 pandemic' vs
+    'coronavirus outbreak' are wording only.
+  reviewed: false
+- a: ATP:114:COVIDEGFP_d_W114
+  b: ATP:158:COVIDEGFPX_d_W158
+  verdict: same
+  similarity: 0.961
+  note: Same rating of the same object; retrospective lead-in and wording only. W114 drops the CDC parenthetical.
+  reviewed: false
+- a: ATP:114:COVIDEGFP_g_W114
+  b: ATP:158:COVIDEGFPX_g_W158
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only.
+  reviewed: false
+- a: ATP:114:UA_CONC_b_W114
+  b: ATP:166:UA_CONC_DFT_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (Ukraine taken over by Russia) in other waves.
+  reviewed: false
+- a: ATP:114:UA_CONC_d_W114
+  b: ATP:149:UA_CONC_INVD_W149
+  verdict: same
+  similarity: 1.0
+  note: Identical grid item (Russia invading other countries) in other waves
+  reviewed: false
+- a: ATP:114:UA_CONC_d_W114
+  b: ATP:166:UA_CONC_INVD_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (Russia invading other countries) in other waves.
+  reviewed: false
+- a: ATP:116:JAN6CONFCM_W116
+  b: ATP:161:JAN6CONFCM_MOD_W161
+  verdict: same
+  similarity: 0.912
+  note: Same committee; W95 asks about the future ('will be') rather than the completed investigation
+  reviewed: false
+- a: ATP:117:ATTENDPERSON2_W117
+  b: ATP:162:ATTENDPER_W162
+  verdict: same
+  similarity: 0.958
+  note: Religious service attendance in person; lead-in differs
+  reviewed: false
+- a: ATP:117:VTADMIN_POST_COM_W117
+  b: ATP:156:VTADMIN_COM_W156
+  verdict: same
+  similarity: 0.963
+  note: Unsure, merged by review rule (2026-11-29). Same community-election administration item, but predicted
+    ('will be') vs evaluated after the election ('were') in a different election year
+  reviewed: true
+- a: ATP:117:VTADMIN_POST_US_W117
+  b: ATP:156:VTADMIN_US_W156
+  verdict: same
+  similarity: 0.966
+  note: Unsure, merged by review rule (2026-11-29). Same national-election administration item, but predicted
+    ('will be') vs evaluated after the election ('were') in a different election year
+  reviewed: true
+- a: ATP:117:VTCOUNT_POST_ABS_W117
+  b: ATP:156:VTCOUNT_ABS_W156
+  verdict: same
+  similarity: 0.988
+  note: Unsure, merged by review rule (2026-11-29). Same absentee vote-counting item, but predicted vs
+    evaluated after the election in a different election year
+  reviewed: true
+- a: ATP:117:VTCOUNT_POST_INP_W117
+  b: ATP:156:VTCOUNT_INP_W156
+  verdict: same
+  similarity: 0.985
+  note: Unsure, merged by review rule (2026-11-29). Same in-person vote-counting item, but predicted vs
+    evaluated after the election in a different election year
+  reviewed: true
+- a: ATP:119:FACERECWK2_a_W119
+  b: ATP:99:FACEREC12_a_W99
+  verdict: same
+  similarity: 0.988
+  note: Same attendance-tracking item; 'companies' vs 'employers'
+  reviewed: false
+- a: ATP:124:PARTYFAV_DEM_W124
+  b: ATP:149:INSTFAV_DEM_W149
+  verdict: same
+  similarity: 1.0
+  note: Same item (Democratic Party), same question and options
+  reviewed: false
+- a: ATP:124:PARTYFAV_REP_W124
+  b: ATP:149:INSTFAV_REP_W149
+  verdict: same
+  similarity: 1.0
+  note: Same item (Republican Party), same question and options
+  reviewed: false
+- a: ATP:124:PARTYFAV_REP_W124
+  b: ATP:167:INSTFAV_REP_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Republican Party) in other waves.
+  reviewed: false
+- a: ATP:124:SOCIAL_BAN_INFO_W124
+  b: ATP:164:SOCIAL_BAN_W164
+  verdict: same
+  similarity: 0.954
+  note: Unsure, merged by review rule (2026-11-29). Adds 'owned by a China-based company, ByteDance' clause,
+    which changes the framing
+  reviewed: true
+- a: ATP:124:USBEST_MILITARY_DK_W124
+  b: ATP:124:USBEST_MILITARY_W124
+  verdict: same
+  similarity: 1.0
+  note: same grid item and question; DK variant of the same item
+  reviewed: false
+- a: ATP:124:USBEST_MILITARY_W124
+  b: ATP:142:USBEST_MILITARY_DK_W142
+  verdict: same
+  similarity: 1.0
+  note: Same U.S. military comparison; option labels shortened.
+  reviewed: false
+- a: ATP:125:BIDENDESC_MENT_W125
+  b: ATP:149:BIDENDESC_MNSHRP_W149
+  verdict: same
+  similarity: 1.0
+  note: Same trait item (Biden mentally sharp) in other waves; last option label reworded.
+  reviewed: false
+- a: ATP:125:INSTFAV_c_W125
+  b: ATP:167:INSTFAV_CONG_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Congress) in other waves.
+  reviewed: false
+- a: ATP:125:INSTFAV_d_W125
+  b: ATP:149:INSTFAV_COURT_W149
+  verdict: same
+  similarity: 1.0
+  note: same question, different wave
+  reviewed: false
+- a: ATP:125:INSTFAV_d_W125
+  b: ATP:167:INSTFAV_COURT_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Supreme Court) in other waves.
+  reviewed: false
+- a: ATP:128:EN1_W128
+  b: ATP:169:EN1F2MOD2_W169
+  verdict: same
+  similarity: 0.995
+  note: Unsure, merged by review rule (2026-11-29). same pair; hydrogen dropped in query (same-pair match),
+    EN1 options say "developing alternative sources" (borderline)
+  reviewed: true
+- a: ATP:128:EN1_W128
+  b: ATP:169:EN1F2MOD_W169
+  verdict: same
+  similarity: 0.995
+  note: same renewables vs fossil pair; lead-in and option wording differ slightly
+  reviewed: false
+- a: ATP:128:EWRESPONSE_LIMIT_W128
+  b: ATP:169:EWGOVT_BAN_W169
+  verdict: same
+  similarity: 0.953
+  note: Unsure, merged by review rule (2026-11-29). "limit" vs "ban" new construction; federal framing
+  reviewed: true
+- a: ATP:128:EWRESPONSE_REBUILD_W128
+  b: ATP:169:EWGOVT_REBUILD_W169
+  verdict: same
+  similarity: 0.959
+  note: Unsure, merged by review rule (2026-11-29). federal government and "communities" vs government
+    and "people in these communities"
+  reviewed: true
+- a: ATP:128:EWRESPONSE_REQUIRE_W128
+  b: ATP:148:EWGOVT_REQUIRE_W148
+  verdict: same
+  similarity: 0.948
+  note: same policy (government requires high-risk communities to relocate); wording and lead-in differ
+  reviewed: false
+- a: ATP:128:EWRESPONSE_REQUIRE_W128
+  b: ATP:169:EWGOVT_REQUIRE_W169
+  verdict: same
+  similarity: 0.948
+  note: Unsure, merged by review rule (2026-11-29). federal government and "communities" vs government
+    and "people in these communities"
+  reviewed: true
+- a: ATP:129:FEDSTATE_FED_W129
+  b: ATP:161:FEDSTATE_FED2_W161
+  verdict: same
+  similarity: 0.978
+  note: Federal government overreach on issues left to states; reworded (setting policies vs doing too
+    much)
+  reviewed: false
+- a: ATP:130:INSTFAV_a_W130
+  b: ATP:149:INSTFAV_REP_W149
+  verdict: same
+  similarity: 1.0
+  note: same question, different wave
+  reviewed: false
+- a: ATP:130:INSTFAV_a_W130
+  b: ATP:167:INSTFAV_REP_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Republican Party) in other waves.
+  reviewed: false
+- a: ATP:130:INSTFAV_b_W130
+  b: ATP:149:INSTFAV_DEM_W149
+  verdict: same
+  similarity: 1.0
+  note: same question, different wave
+  reviewed: false
+- a: ATP:130:INSTFAV_d_W130
+  b: ATP:149:INSTFAV_COURT_W149
+  verdict: same
+  similarity: 1.0
+  note: same question, different wave
+  reviewed: false
+- a: ATP:130:INSTFAV_d_W130
+  b: ATP:167:INSTFAV_COURT_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Supreme Court) in other waves.
+  reviewed: false
+- a: ATP:132:SECBEL2_W132
+  b: ATP:166:BELIEVE_GOD_W166
+  verdict: same
+  similarity: 0.942
+  note: Same God/morality pair; NECCGOD is a lead-in repeat; SECBEL2 reworded second option.
+  reviewed: false
+- a: ATP:134:FINSUC_e_W134
+  b: ATP:134:PER_SUC2_g_W134
+  verdict: same
+  similarity: 0.943
+  note: Unsure, merged by review rule (2026-11-29). Owning a home as a personal vs financial success item;
+    frame differs, borderline.
+  reviewed: true
+- a: ATP:139:INSTFAV_a_W139
+  b: ATP:149:INSTFAV_REP_W149
+  verdict: same
+  similarity: 1.0
+  note: Same party favorability item, asked in another grid.
+  reviewed: false
+- a: ATP:139:INSTFAV_a_W139
+  b: ATP:167:INSTFAV_REP_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Republican Party) in other waves.
+  reviewed: false
+- a: ATP:139:INSTFAV_b_W139
+  b: ATP:149:INSTFAV_DEM_W149
+  verdict: same
+  similarity: 1.0
+  note: Same party favorability item, asked in another grid.
+  reviewed: false
+- a: ATP:139:INSTFAV_b_W139
+  b: ATP:167:INSTFAV_DEM_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Democratic Party) in other waves.
+  reviewed: false
+- a: ATP:139:INSTFAV_c_W139
+  b: ATP:167:INSTFAV_CONG_W167
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Congress) in other waves.
+  reviewed: false
+- a: ATP:139:ISGZ_FOL_W139
+  b: ATP:143:FOL_TOPICS_b_W143
+  verdict: same
+  similarity: 0.981
+  note: Same topic (Israel-Hamas war news), grid item in another grid.
+  reviewed: false
+- a: ATP:140:BIDENDESC_MENT_W140
+  b: ATP:149:BIDENDESC_MNSHRP_W149
+  verdict: same
+  similarity: 1.0
+  note: Same trait item (Biden mentally sharp) in other waves; last option label reworded.
+  reviewed: false
+- a: ATP:140:BORDER_CL_W140
+  b: ATP:167:POLSTOR_FOLL_BORD_W167
+  verdict: same
+  similarity: 0.923
+  note: Unsure, merged by review rule (2026-11-29). Border security vs following news on the current border
+    situation and migrants; topic is close but framed differently.
+  reviewed: true
+- a: ATP:141:NEWS_LEVEL_a_W141
+  b: ATP:91:NEWS_LEVEL2_a_W91
+  verdict: same
+  similarity: 1.0
+  note: Identical item; option order reversed
+  reviewed: false
+- a: ATP:141:NEWS_LEVEL_b_W141
+  b: ATP:91:NEWS_LEVEL2_b_W91
+  verdict: same
+  similarity: 1.0
+  note: Identical item; option order reversed
+  reviewed: false
+- a: ATP:141:NEWS_LEVEL_c_W141
+  b: ATP:91:NEWS_LEVEL2_c_W91
+  verdict: same
+  similarity: 1.0
+  note: Identical item; option order reversed
+  reviewed: false
+- a: ATP:142:FACTWELL_g_W142
+  b: ATP:164:FOODCHOICE_d_W164
+  verdict: same
+  similarity: 0.913
+  note: Unsure, merged by review rule (2026-11-29). Healthiness of food when choosing food vs eating healthy
+    for overall well-being
+  reviewed: true
+- a: ATP:142:NEWCOVVAX_W142
+  b: ATP:164:NEWCOVVAXMOD_W164
+  verdict: same
+  similarity: 0.964
+  note: Same updated COVID vaccine; date reference (last August vs last September) differs slightly
+  reviewed: false
+- a: ATP:143:BELIEVE_REIN_W143
+  b: ATP:96:BELIEVE_d_W96
+  verdict: same
+  similarity: 0.96
+  note: Same reincarnation item with different stem wording
+  reviewed: false
+- a: ATP:143:FOL_TOPICS_a_W143
+  b: ATP:159:UKRFOL_W159
+  verdict: same
+  similarity: 0.975
+  note: Same item from a topic grid; the grid stem adds only a lead-in.
+  reviewed: false
+- a: ATP:143:FOL_TOPICS_b_W143
+  b: ATP:149:ISGZ_FOL_W149
+  verdict: same
+  similarity: 0.981
+  note: Same item (following Israel-Hamas war news) asked in topic grid
+  reviewed: false
+- a: ATP:145:PARTYFAV_DEM_W145
+  b: ATP:149:INSTFAV_DEM_W149
+  verdict: same
+  similarity: 1.0
+  note: Same party favorability item, asked in another wave.
+  reviewed: false
+- a: ATP:145:PARTYFAV_REP_W145
+  b: ATP:149:INSTFAV_REP_W149
+  verdict: same
+  similarity: 1.0
+  note: Same party favorability item, asked in another wave.
+  reviewed: false
+- a: ATP:145:PROB_GEN_UNEQUAL_W145
+  b: ATP:87:NATPROBS_l_W87
+  verdict: same
+  similarity: 0.921
+  note: Unsure, merged by review rule (2026-11-29). Sexism vs unequal rights for men and women; related
+    but not the same concept.
+  reviewed: true
+- a: ATP:145:PROB_RACEDISCRIM_W145
+  b: ATP:161:NATPROBS_RAC_W161
+  verdict: same
+  similarity: 0.93
+  note: Racism vs discrimination based on race as a country problem; same concept, lead-in differs
+  reviewed: false
+- a: ATP:145:UA_CONC_b_W145
+  b: ATP:166:UA_CONC_DFT_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (Ukraine taken over by Russia) in other waves.
+  reviewed: false
+- a: ATP:145:UA_CONC_d_W145
+  b: ATP:149:UA_CONC_INVD_W149
+  verdict: same
+  similarity: 1.0
+  note: Identical grid item (Russia invading other countries) in other waves
+  reviewed: false
+- a: ATP:145:UA_CONC_d_W145
+  b: ATP:166:UA_CONC_INVD_W166
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (Russia invading other countries) in other waves.
+  reviewed: false
+- a: ATP:145:USRESPECT_IMPORT_W145
+  b: ATP:166:RESPECT_IMPORT_W166
+  verdict: same
+  similarity: 1.0
+  note: Identical text and options.
+  reviewed: false
+- a: ATP:146:AGEATTN1_a_W146
+  b: ATP:146:AGEATTN2_a_W146
+  verdict: same
+  similarity: 1.0
+  note: Same news-attention item for Trump's age; options reordered.
+  reviewed: false
+- a: ATP:146:AGEATTN1_b_W146
+  b: ATP:146:AGEATTN2_b_W146
+  verdict: same
+  similarity: 1.0
+  note: Same news-attention item for Biden's age; options reordered.
+  reviewed: false
+- a: ATP:146:DIVERSEPOP_MOD_W146
+  b: ATP:95:DIVERSEPOP_W95
+  verdict: same
+  similarity: 1.0
+  note: Identical item; only 'democracy' changed to 'society' in options
+  reviewed: false
+- a: ATP:146:NECCGOD_W146
+  b: ATP:166:BELIEVE_GOD_W166
+  verdict: same
+  similarity: 0.985
+  note: Same God/morality pair; NECCGOD is a lead-in repeat; SECBEL2 reworded second option.
+  reviewed: false
+- a: ATP:146:POLICY3MOD_W146
+  b: ATP:158:POLICY3_W158
+  verdict: same
+  similarity: 0.9
+  note: 'Unsure, merged by review rule (2026-11-29). Split-ballot wording: ''scientific experts'' vs ''experts
+    who study a subject for many years''; object term changes.'
+  reviewed: true
+- a: ATP:146:TRANSGEND1_W146
+  b: ATP:163:TRANGEND1MOD_W163
+  verdict: same
+  similarity: 1.0
+  note: Same statement pair; 'sex at birth' vs 'sex they were assigned at birth'
+  reviewed: false
+- a: ATP:148:EN1F2MOD_W148
+  b: ATP:169:EN1F2MOD2_W169
+  verdict: same
+  similarity: 0.998
+  note: same pair; hydrogen dropped in query (same-pair match), EN1 options say "developing alternative
+    sources" (borderline)
+  reviewed: false
+- a: ATP:148:EN1_W148
+  b: ATP:169:EN1F2MOD2_W169
+  verdict: same
+  similarity: 0.995
+  note: Unsure, merged by review rule (2026-11-29). same pair; hydrogen dropped in query (same-pair match),
+    EN1 options say "developing alternative sources" (borderline)
+  reviewed: true
+- a: ATP:148:EN1_W148
+  b: ATP:169:EN1F2MOD_W169
+  verdict: same
+  similarity: 0.995
+  note: same renewables vs fossil pair; lead-in and option wording differ slightly
+  reviewed: false
+- a: ATP:149:BIDENDESC_MNSHRP_W149
+  b: ATP:75:BIDENDESC_j_W75
+  verdict: same
+  similarity: 1.0
+  note: Same trait item (Biden mentally sharp) in other waves; last option label reworded.
+  reviewed: false
+- a: ATP:149:BIDENDESC_MNSHRP_W149
+  b: ATP:95:BIDENDESC_MENT_W95
+  verdict: same
+  similarity: 1.0
+  note: Same trait item (Biden mentally sharp) in other waves; last option label reworded.
+  reviewed: false
+- a: ATP:149:CMPGNTRAIT_NEG_W149
+  b: ATP:159:CMPGNTRAITPOST_NEG_W159
+  verdict: same
+  similarity: 0.95
+  note: Unsure, merged by review rule (2026-11-29). Same item asked mid-campaign ('So far') vs after the
+    campaign; evaluation point differs.
+  reviewed: true
+- a: ATP:149:CMPGNTRAIT_POLCY_W149
+  b: ATP:159:CMPGNTRAITPOST_POLCY_W159
+  verdict: same
+  similarity: 0.95
+  note: Unsure, merged by review rule (2026-11-29). Same item asked mid-campaign ('So far') vs after the
+    campaign; evaluation point differs.
+  reviewed: true
+- a: ATP:149:CMPGNTRAIT_PROUD_W149
+  b: ATP:159:CMPGNTRAITPOST_PROUD_W159
+  verdict: same
+  similarity: 0.956
+  note: Unsure, merged by review rule (2026-11-29). Same item asked mid-campaign ('So far') vs after the
+    campaign; evaluation point differs.
+  reviewed: true
+- a: ATP:149:ELECT_CONF_B_W149
+  b: ATP:156:ELECT_CONFNOV_PRVSUP_W156
+  verdict: same
+  similarity: 0.95
+  note: 'Unsure, merged by review rule (2026-11-29). Scope differs: ''All citizens who want to vote''
+    vs ''legally qualified and want to vote''; close but not the same population.'
+  reviewed: true
+- a: ATP:149:EMTPRESTRUMP_W149
+  b: ATP:159:EMTPRESTRUMP2_W159
+  verdict: same
+  similarity: 0.932
+  note: Unsure, merged by review rule (2026-11-29). Hypothetical ('would feel if ... won', pre-election)
+    vs actual ('feel about ... winning', post-election).
+  reviewed: true
+- a: ATP:149:INSTFAV_COURT_W149
+  b: ATP:71:INSTFAV_d_W71
+  verdict: same
+  similarity: 1.0
+  note: same object, same wording
+  reviewed: false
+- a: ATP:149:INSTFAV_COURT_W149
+  b: ATP:87:INSTFAV_d_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical item in another wave
+  reviewed: false
+- a: ATP:149:INSTFAV_DEM_W149
+  b: ATP:71:INSTFAV_b_W71
+  verdict: same
+  similarity: 1.0
+  note: same object, same wording
+  reviewed: false
+- a: ATP:149:INSTFAV_DEM_W149
+  b: ATP:84:INSTFAV_b_W84
+  verdict: same
+  similarity: 1.0
+  note: same object, same wording
+  reviewed: false
+- a: ATP:149:INSTFAV_REP_W149
+  b: ATP:71:INSTFAV_a_W71
+  verdict: same
+  similarity: 1.0
+  note: same object, same wording
+  reviewed: false
+- a: ATP:149:INSTFAV_REP_W149
+  b: ATP:84:INSTFAV_a_W84
+  verdict: same
+  similarity: 1.0
+  note: same object, same wording
+  reviewed: false
+- a: ATP:149:TRUMPDESC_HNST_W149
+  b: ATP:69:TRUMPDESC_d_W69
+  verdict: same
+  similarity: 1.0
+  note: Same trait item (Trump honest) in other waves.
+  reviewed: false
+- a: ATP:149:TRUMPDESC_HNST_W149
+  b: ATP:75:TRUMPDESC_d_W75
+  verdict: same
+  similarity: 1.0
+  note: Same trait item (Trump honest) in other waves.
+  reviewed: false
+- a: ATP:149:TRUMPDESC_MNSHRP_W149
+  b: ATP:75:TRUMPDESC_j_W75
+  verdict: same
+  similarity: 1.0
+  note: same item, same wording
+  reviewed: false
+- a: ATP:149:TRUMPDESC_ORD_W149
+  b: ATP:69:TRUMPDESC_f_W69
+  verdict: same
+  similarity: 1.0
+  note: same item, same wording
+  reviewed: false
+- a: ATP:151:IMMSUPPORT_DEPORT_W151
+  b: ATP:161:IMMIG_DT_APP_DEPORT_W161
+  verdict: same
+  similarity: 0.928
+  note: Unsure, merged by review rule (2026-11-29). Approval of Trump administration's deportation effort
+    vs general support for mass deportations
+  reviewed: true
+- a: ATP:152:CHATAWARE_W152
+  b: ATP:164:GPT1_W164
+  verdict: same
+  similarity: 0.933
+  note: Unsure, merged by review rule (2026-11-29). Heard about ChatGPT vs heard about AI chatbots generally
+    (ChatGPT, Gemini, Copilot)
+  reviewed: true
+- a: ATP:153:TRUMPDESC_HNST_W153
+  b: ATP:69:TRUMPDESC_d_W69
+  verdict: same
+  similarity: 1.0
+  note: Same item 'Honest' describing Trump in other waves
+  reviewed: false
+- a: ATP:153:TRUMPDESC_HNST_W153
+  b: ATP:75:TRUMPDESC_d_W75
+  verdict: same
+  similarity: 1.0
+  note: Same item 'Honest' describing Trump in other waves
+  reviewed: false
+- a: ATP:153:TRUMPDESC_MDL_W153
+  b: ATP:69:TRUMPDESC_b_W69
+  verdict: same
+  similarity: 1.0
+  note: same item, same wording
+  reviewed: false
+- a: ATP:153:TRUMPDESC_MDL_W153
+  b: ATP:75:TRUMPDESC_b_W75
+  verdict: same
+  similarity: 1.0
+  note: same item, same wording
+  reviewed: false
+- a: ATP:153:TRUMPDESC_MNSHRP_W153
+  b: ATP:75:TRUMPDESC_j_W75
+  verdict: same
+  similarity: 1.0
+  note: same item, same wording
+  reviewed: false
+- a: ATP:153:TRUMPDESC_ORD_W153
+  b: ATP:69:TRUMPDESC_f_W69
+  verdict: same
+  similarity: 1.0
+  note: same item, same wording
+  reviewed: false
+- a: ATP:153:TRUMPDESC_STND_W153
+  b: ATP:75:TRUMPDESC_h_W75
+  verdict: same
+  similarity: 1.0
+  note: Same item 'Stands up for what he believes in' describing Trump
+  reviewed: false
+- a: ATP:153:TRUMPDESC_TEMP_W153
+  b: ATP:69:TRUMPDESC_c_W69
+  verdict: same
+  similarity: 1.0
+  note: same item, same wording
+  reviewed: false
+- a: ATP:155:GROUP_TRUST_a_W155
+  b: ATP:85:SOURCESKEP2_e_W85
+  verdict: same
+  similarity: 0.96
+  note: Unsure, merged by review rule (2026-11-29). National news trust; wave 85 asks trust in accuracy
+    of political news and information (scope/wording shift)
+  reviewed: true
+- a: ATP:155:GROUP_TRUST_c_W155
+  b: ATP:85:SOURCESKEP2_c_W85
+  verdict: same
+  similarity: 0.915
+  note: Unsure, merged by review rule (2026-11-29). Friends/family trust; wave 85 asks trust in accuracy
+    of political news and information (scope/wording shift)
+  reviewed: true
+- a: ATP:155:GROUP_TRUST_d_W155
+  b: ATP:85:SOURCESKEP2_d_W85
+  verdict: same
+  similarity: 0.917
+  note: Unsure, merged by review rule (2026-11-29). Social media trust; wave 85 asks trust in accuracy
+    of political news; example sites differ
+  reviewed: true
+- a: ATP:156:CAND_HARRIS_W156
+  b: ATP:84:CAND_g_W84
+  verdict: same
+  similarity: 0.957
+  note: Same item (religiosity of Harris) with a lead-in
+  reviewed: false
+- a: ATP:156:CAND_TRUMP_W156
+  b: ATP:84:CAND_b_W84
+  verdict: same
+  similarity: 0.953
+  note: Same item (religiosity of Trump) with a lead-in
+  reviewed: false
+- a: ATP:156:VTADMIN_COM_W156
+  b: ATP:78:VTADMIN_POST_COM_W78
+  verdict: same
+  similarity: 0.963
+  note: Unsure, merged by review rule (2026-11-29). Same community-election administration item, but predicted
+    ('will be') vs evaluated after the election ('were') in a different election year
+  reviewed: true
+- a: ATP:156:VTADMIN_US_W156
+  b: ATP:78:VTADMIN_POST_US_W78
+  verdict: same
+  similarity: 0.966
+  note: Unsure, merged by review rule (2026-11-29). Same national-election administration item, but predicted
+    ('will be') vs evaluated after the election ('were') in a different election year
+  reviewed: true
+- a: ATP:156:VTCOUNT_ABS_W156
+  b: ATP:78:VTCOUNT_POST_ABS_W78
+  verdict: same
+  similarity: 0.988
+  note: Unsure, merged by review rule (2026-11-29). Same absentee vote-counting item, but predicted vs
+    evaluated after the election in a different election year
+  reviewed: true
+- a: ATP:156:VTCOUNT_INP_W156
+  b: ATP:78:VTCOUNT_POST_INP_W78
+  verdict: same
+  similarity: 0.985
+  note: Unsure, merged by review rule (2026-11-29). Same in-person vote-counting item, but predicted vs
+    evaluated after the election in a different election year
+  reviewed: true
+- a: ATP:158:COVIDEGFPX_a_W158
+  b: ATP:83:COVIDEGFP_a_W83
+  verdict: same
+  similarity: 0.96
+  note: Same rating of the same object; 'Looking back ... did' vs 'is doing' and 'COVID-19 pandemic' vs
+    'coronavirus outbreak' are wording only.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_b_W158
+  b: ATP:71:COVIDEGFP_b_W71
+  verdict: same
+  similarity: 0.964
+  note: Same rating of the same object; retrospective 'Looking back' lead-in and 'COVID-19 pandemic' vs
+    'coronavirus outbreak' are wording only.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_b_W158
+  b: ATP:79:COVIDEGFP_b_W79
+  verdict: same
+  similarity: 0.964
+  note: Same rating of the same object; retrospective 'Looking back' lead-in and 'COVID-19 pandemic' vs
+    'coronavirus outbreak' are wording only.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_b_W158
+  b: ATP:83:COVIDEGFP_b_W83
+  verdict: same
+  similarity: 0.964
+  note: Same rating of the same object; retrospective 'Looking back' lead-in and 'COVID-19 pandemic' vs
+    'coronavirus outbreak' are wording only.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_d_W158
+  b: ATP:71:COVIDEGFP_d_W71
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only. W114 drops the CDC parenthetical.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_d_W158
+  b: ATP:79:COVIDEGFP_d_W79
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only. W114 drops the CDC parenthetical.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_d_W158
+  b: ATP:83:COVIDEGFP_d_W83
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only. W114 drops the CDC parenthetical.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_g_W158
+  b: ATP:71:COVIDEGFP_g_W71
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_g_W158
+  b: ATP:79:COVIDEGFP_g_W79
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_g_W158
+  b: ATP:83:COVIDEGFP_g_W83
+  verdict: same
+  similarity: 0.965
+  note: Same rating of the same object; retrospective lead-in and wording only.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_h_W158
+  b: ATP:71:COVIDEGFP_a_W71
+  verdict: same
+  similarity: 0.96
+  note: Same rating of Trump's COVID response; W83 adds 'overall' and 'during his time in office' as lead-in
+    and time-frame restatement.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_h_W158
+  b: ATP:79:COVIDEGFP_a_W79
+  verdict: same
+  similarity: 0.96
+  note: Same rating of Trump's COVID response; W83 adds 'overall' and 'during his time in office' as lead-in
+    and time-frame restatement.
+  reviewed: false
+- a: ATP:158:COVIDEGFPX_h_W158
+  b: ATP:83:COVIDEGFPDT_W83
+  verdict: same
+  similarity: 0.94
+  note: Same rating of Trump's COVID response; W83 adds 'overall' and 'during his time in office' as lead-in
+    and time-frame restatement.
+  reviewed: false
+- a: ATP:159:DTCONF_CLSR_W159
+  b: ATP:69:DTCONF_f_W69
+  verdict: same
+  similarity: 0.999
+  note: Identical item; apostrophe or capitalization only.
+  reviewed: false
+- a: ATP:159:DTCONF_CLSR_W159
+  b: ATP:75:DTCONF_f_W75
+  verdict: same
+  similarity: 0.994
+  note: Identical item; apostrophe or capitalization only.
+  reviewed: false
+- a: ATP:159:DTCONF_CRIM_W159
+  b: ATP:69:DTCONF_e_W69
+  verdict: same
+  similarity: 0.999
+  note: Identical item; apostrophe or capitalization only.
+  reviewed: false
+- a: ATP:159:DTCONF_CRIM_W159
+  b: ATP:75:DTCONF_e_W75
+  verdict: same
+  similarity: 0.995
+  note: Identical item; apostrophe or capitalization only.
+  reviewed: false
+- a: ATP:159:DTCONF_ECON_W159
+  b: ATP:69:DTCONF_c_W69
+  verdict: same
+  similarity: 0.999
+  note: Identical item; curly apostrophe or 'TRUMP' capitalization only.
+  reviewed: false
+- a: ATP:159:DTCONF_ECON_W159
+  b: ATP:75:DTCONF_c_W75
+  verdict: same
+  similarity: 0.995
+  note: Identical item; curly apostrophe or 'TRUMP' capitalization only.
+  reviewed: false
+- a: ATP:159:DTCONF_ECON_W159
+  b: ATP:78:DTCONF_c_W78
+  verdict: same
+  similarity: 0.999
+  note: Identical item; curly apostrophe or 'TRUMP' capitalization only.
+  reviewed: false
+- a: ATP:159:DTCONF_FRGN_W159
+  b: ATP:69:DTCONF_b_W69
+  verdict: same
+  similarity: 0.999
+  note: Identical item; apostrophe or capitalization only.
+  reviewed: false
+- a: ATP:159:DTCONF_FRGN_W159
+  b: ATP:75:DTCONF_b_W75
+  verdict: same
+  similarity: 0.995
+  note: Identical item; apostrophe or capitalization only.
+  reviewed: false
+- a: ATP:159:TRUMPDESC_HNST_W159
+  b: ATP:69:TRUMPDESC_d_W69
+  verdict: same
+  similarity: 1.0
+  note: Identical item; same trait, same wording.
+  reviewed: false
+- a: ATP:159:TRUMPDESC_HNST_W159
+  b: ATP:75:TRUMPDESC_d_W75
+  verdict: same
+  similarity: 1.0
+  note: Identical item; same trait, same wording.
+  reviewed: false
+- a: ATP:159:TRUMPDESC_MDL_W159
+  b: ATP:69:TRUMPDESC_b_W69
+  verdict: same
+  similarity: 1.0
+  note: Identical item.
+  reviewed: false
+- a: ATP:159:TRUMPDESC_MDL_W159
+  b: ATP:75:TRUMPDESC_b_W75
+  verdict: same
+  similarity: 1.0
+  note: Identical item.
+  reviewed: false
+- a: ATP:159:TRUMPDESC_MNSHRP_W159
+  b: ATP:75:TRUMPDESC_j_W75
+  verdict: same
+  similarity: 1.0
+  note: Identical item.
+  reviewed: false
+- a: ATP:159:TRUMPDESC_ORD_W159
+  b: ATP:69:TRUMPDESC_f_W69
+  verdict: same
+  similarity: 1.0
+  note: Identical item.
+  reviewed: false
+- a: ATP:159:TRUMPDESC_TEMP_W159
+  b: ATP:69:TRUMPDESC_c_W69
+  verdict: same
+  similarity: 1.0
+  note: Identical item.
+  reviewed: false
+- a: ATP:161:JAN6CONFCM_MOD_W161
+  b: ATP:95:JAN6CONFCM_W95
+  verdict: same
+  similarity: 0.905
+  note: Unsure, merged by review rule (2026-11-29). Same committee; W95 asks about the future ('will be')
+    rather than the completed investigation
+  reviewed: true
+- a: ATP:163:RACECHNG_MOD5YR_W163
+  b: ATP:74:RACECHNG_W74
+  verdict: same
+  similarity: 0.934
+  note: Unsure, merged by review rule (2026-11-29). Same focus on race after Floyd; looking-back framing
+    vs 'past three months' time frame
+  reviewed: true
+- a: ATP:163:RACESURV12MOD_W163
+  b: ATP:74:RACESURV12_W74
+  verdict: same
+  similarity: 0.994
+  note: Giving vs having equal rights; same question
+  reviewed: false
+- a: ATP:163:RACESURV12MOD_W163
+  b: ATP:77:RACESURV12_W77
+  verdict: same
+  similarity: 0.994
+  note: Giving vs having equal rights; same question
+  reviewed: false
+- a: ATP:163:TRANGEND1MOD_W163
+  b: ATP:91:TRANSGEND1_W91
+  verdict: same
+  similarity: 1.0
+  note: Same statement pair; 'sex at birth' vs 'sex they were assigned at birth'
+  reviewed: false
+- a: ATP:164:SMUSE_i_W164
+  b: ATP:73:WEB1_j_W73
+  verdict: same
+  similarity: 0.913
+  note: Use of TikTok; wording differs only
+  reviewed: false
+- a: ATP:165:GROUP_TRUST_a_W165
+  b: ATP:85:SOURCESKEP2_e_W85
+  verdict: same
+  similarity: 0.96
+  note: Unsure, merged by review rule (2026-11-29). Trust information from national news vs trust accuracy
+    of political news from national news
+  reviewed: true
+- a: ATP:165:GROUP_TRUST_c_W165
+  b: ATP:85:SOURCESKEP2_c_W85
+  verdict: same
+  similarity: 0.915
+  note: Unsure, merged by review rule (2026-11-29). Trust information from friends/family vs trust accuracy
+    of political news from friends/family
+  reviewed: true
+- a: ATP:165:GROUP_TRUST_d_W165
+  b: ATP:85:SOURCESKEP2_d_W85
+  verdict: same
+  similarity: 0.917
+  note: Unsure, merged by review rule (2026-11-29). Trust information from social media vs trust accuracy
+    of political news from social media
+  reviewed: true
+- a: ATP:165:NEWS_LEVEL_a_W165
+  b: ATP:91:NEWS_LEVEL2_a_W91
+  verdict: same
+  similarity: 1.0
+  note: Following international news; response options reversed
+  reviewed: false
+- a: ATP:165:NEWS_LEVEL_b_W165
+  b: ATP:91:NEWS_LEVEL2_b_W91
+  verdict: same
+  similarity: 1.0
+  note: Following national news; response options reversed
+  reviewed: false
+- a: ATP:165:NEWS_LEVEL_c_W165
+  b: ATP:91:NEWS_LEVEL2_c_W91
+  verdict: same
+  similarity: 1.0
+  note: Following local news; response options reversed
+  reviewed: false
+- a: ATP:165:NEWS_LEVEL_d_W165
+  b: ATP:91:NEWS_LEVEL2_c_W91
+  verdict: same
+  similarity: 0.953
+  note: Unsure, merged by review rule (2026-11-29). Following neighborhood news vs local news
+  reviewed: true
+- a: ATP:167:DISCRRIM_LGBC_W167
+  b: ATP:84:DISCRRIM_d_W84
+  verdict: same
+  similarity: 0.989
+  note: same group; "gay or lesbian" vs "Gays and lesbians"
+  reviewed: false
+- a: ATP:167:DISCRRIM_MEN_W167
+  b: ATP:84:DISCRRIM_i_W84
+  verdict: same
+  similarity: 1.0
+  note: same group (men), same wording
+  reviewed: false
+- a: ATP:167:DISCRRIM_WOM_W167
+  b: ATP:84:DISCRRIM_e_W84
+  verdict: same
+  similarity: 1.0
+  note: same group (women), same wording
+  reviewed: false
+- a: ATP:167:DTCONF_CLSR_W167
+  b: ATP:69:DTCONF_f_W69
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (bring country closer together) in other waves.
+  reviewed: false
+- a: ATP:167:DTCONF_CLSR_W167
+  b: ATP:75:DTCONF_f_W75
+  verdict: same
+  similarity: 0.996
+  note: Same grid item (bring country closer together) in other waves.
+  reviewed: false
+- a: ATP:167:DTCONF_ECON_W167
+  b: ATP:69:DTCONF_c_W69
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (economic policy decisions) in other waves.
+  reviewed: false
+- a: ATP:167:DTCONF_ECON_W167
+  b: ATP:75:DTCONF_c_W75
+  verdict: same
+  similarity: 0.996
+  note: Same grid item (economic policy decisions) in other waves.
+  reviewed: false
+- a: ATP:167:DTCONF_ECON_W167
+  b: ATP:78:DTCONF_c_W78
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (economic policy decisions) in other waves.
+  reviewed: false
+- a: ATP:167:DTCONF_FRGN_W167
+  b: ATP:69:DTCONF_b_W69
+  verdict: same
+  similarity: 1.0
+  note: Same grid item (foreign policy decisions) in other waves.
+  reviewed: false
+- a: ATP:167:DTCONF_FRGN_W167
+  b: ATP:75:DTCONF_b_W75
+  verdict: same
+  similarity: 0.996
+  note: Same grid item (foreign policy decisions) in other waves.
+  reviewed: false
+- a: ATP:167:DTCONF_HECR_W167
+  b: ATP:69:DTCONF_a_W69
+  verdict: same
+  similarity: 0.979
+  note: Unsure, merged by review rule (2026-11-29). Generic public health emergency vs public health impact
+    of the coronavirus outbreak; object is close but not identical.
+  reviewed: true
+- a: ATP:167:DTCONF_HECR_W167
+  b: ATP:75:DTCONF_a_W75
+  verdict: same
+  similarity: 0.978
+  note: Unsure, merged by review rule (2026-11-29). Generic public health emergency vs public health impact
+    of the coronavirus outbreak; object is close but not identical.
+  reviewed: true
+- a: ATP:167:DTCONF_HECR_W167
+  b: ATP:78:DTCONF_a_W78
+  verdict: same
+  similarity: 0.979
+  note: Unsure, merged by review rule (2026-11-29). Generic public health emergency vs public health impact
+    of the coronavirus outbreak; object is close but not identical.
+  reviewed: true
+- a: ATP:167:ECONCONC_PRICE_W167
+  b: ATP:95:ECONCONC_INFL_W95
+  verdict: same
+  similarity: 0.984
+  note: '"Price of food and consumer goods" vs "Rising prices for food and consumer goods": same concern,
+    reworded.'
+  reviewed: false
+- a: ATP:167:GOVRESP_CLEA_W167
+  b: ATP:87:GOVRESP_i_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical text and options.
+  reviewed: false
+- a: ATP:167:GOVRESP_COL_W167
+  b: ATP:87:GOVRESP_d_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical text and options.
+  reviewed: false
+- a: ATP:167:GOVRESP_EDUC_W167
+  b: ATP:87:GOVRESP_c_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical text and options.
+  reviewed: false
+- a: ATP:167:GOVRESP_INS_W167
+  b: ATP:87:GOVRESP_g_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical text and options.
+  reviewed: false
+- a: ATP:167:GOVRESP_RET_W167
+  b: ATP:87:GOVRESP_e_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical text and options.
+  reviewed: false
+- a: ATP:167:GOVRESP_STAND_W167
+  b: ATP:87:GOVRESP_a_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical text and options.
+  reviewed: false
+- a: ATP:167:GOVRESP_WIFI_W167
+  b: ATP:87:GOVRESP_h_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical text and options.
+  reviewed: false
+- a: ATP:167:INSTFAV_CONG_W167
+  b: ATP:71:INSTFAV_c_W71
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Congress) in other waves.
+  reviewed: false
+- a: ATP:167:INSTFAV_CONG_W167
+  b: ATP:87:INSTFAV_c_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Congress) in other waves.
+  reviewed: false
+- a: ATP:167:INSTFAV_COURT_W167
+  b: ATP:71:INSTFAV_d_W71
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Supreme Court) in other waves.
+  reviewed: false
+- a: ATP:167:INSTFAV_COURT_W167
+  b: ATP:87:INSTFAV_d_W87
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Supreme Court) in other waves.
+  reviewed: false
+- a: ATP:167:INSTFAV_DEM_W167
+  b: ATP:71:INSTFAV_b_W71
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Democratic Party) in other waves.
+  reviewed: false
+- a: ATP:167:INSTFAV_DEM_W167
+  b: ATP:84:INSTFAV_b_W84
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Democratic Party) in other waves.
+  reviewed: false
+- a: ATP:167:INSTFAV_REP_W167
+  b: ATP:84:INSTFAV_a_W84
+  verdict: same
+  similarity: 1.0
+  note: Identical item (Republican Party) in other waves.
+  reviewed: false
+- a: ATP:167:NEW_ADMIN_ECON_W167
+  b: ATP:87:TRMP_BDN_ECON_W87
+  verdict: same
+  similarity: 0.972
+  note: Unsure, merged by review rule (2026-11-29). Same comparison but reversed (Trump vs Biden administration
+    as the reference); answers would be mirror-imaged.
+  reviewed: true
+- a: ATP:71:CMPGNTRAIT_INT1_W71
+  b: ATP:78:CMPGNTRAIT_POST_INT_W78
+  verdict: same
+  similarity: 0.973
+  note: Unsure, merged by review rule (2026-11-29). same pair and options; campaign described after vs
+    so far
+  reviewed: true
+- a: ATP:71:CMPGNTRAIT_NEG_W71
+  b: ATP:78:CMPGNTRAIT_POST_NEG_W78
+  verdict: same
+  similarity: 0.973
+  note: Generic stem; same too-negative vs not-too-negative pair.
+  reviewed: false
+- a: ATP:71:CMPGNTRAIT_POLCY_W71
+  b: ATP:78:CMPGNTRAIT_POST_POLCY_W78
+  verdict: same
+  similarity: 0.973
+  note: Generic stem; same statement pair (focused vs not focused on policy debates), wording only differs.
+  reviewed: false
+- a: ATP:71:COVSCHLCNCRN_a_W71
+  b: ATP:83:SCHLREOPEN_c_W83
+  verdict: same
+  similarity: 0.945
+  note: same item; lead-in and reopen framing differ
+  reviewed: false
+- a: ATP:71:COVSCHLCNCRN_b_W71
+  b: ATP:83:SCHLREOPEN_a_W83
+  verdict: same
+  similarity: 0.944
+  note: same item; lead-in differs
+  reviewed: false
+- a: ATP:71:COVSCHLCNCRN_c_W71
+  b: ATP:83:SCHLREOPEN_b_W83
+  verdict: same
+  similarity: 0.943
+  note: same item; lead-in differs
+  reviewed: false
+- a: ATP:71:COVSCHLCNCRN_d_W71
+  b: ATP:83:SCHLREOPEN_d_W83
+  verdict: same
+  similarity: 0.932
+  note: same item; lead-in differs
+  reviewed: false
+- a: ATP:71:COVSCHLCNCRN_e_W71
+  b: ATP:83:SCHLREOPEN_e_W83
+  verdict: same
+  similarity: 0.949
+  note: same item; lead-in differs
+  reviewed: false
+- a: ATP:74:RACESURV12_W74
+  b: ATP:77:RACESURV12MOD_W77
+  verdict: same
+  similarity: 0.994
+  note: same question; small rewording
+  reviewed: false
+- a: ATP:74:SMSUEOH_W74
+  b: ATP:88:SMSUEGEN_W88
+  verdict: same
+  similarity: 0.927
+  note: Unsure, merged by review rule (2026-11-29). harassment-specific vs general user-content lawsuit;
+    close but different scope
+  reviewed: true
+- a: ATP:77:RACESURV12MOD_W77
+  b: ATP:77:RACESURV12_W77
+  verdict: same
+  similarity: 0.994
+  note: same question; small rewording
+  reviewed: false
+- a: ATP:79:COVIDMVMOD_a_W79
+  b: ATP:98:COVIDMVMOD2a_W98
+  verdict: same
+  similarity: 0.978
+  note: Same moved-out fact; lead-in and wording differ
+  reviewed: false
+- a: ATP:85:SOURCESKEP2_d_W85
+  b: ATP:91:GROUP_TRUST_d_W91
+  verdict: same
+  similarity: 0.923
+  note: Same social-media trust item; query adds a 'political news' lead-in only
+  reviewed: false
+- a: ATP:85:SOURCESKEP2_e_W85
+  b: ATP:91:GROUP_TRUST_a_W91
+  verdict: same
+  similarity: 0.94
+  note: Same national news organizations item; query adds a 'political news' lead-in only
+  reviewed: false
+- a: ATP:87:DTHPNLTYCMOD_W87
+  b: ATP:87:DTHPNLTYC_W87
+  verdict: same
+  similarity: 1.0
+  note: Unsure, merged by review rule (2026-11-29). Paired statement compares Black vs White people in
+    the query, minorities vs whites in candidate
+  reviewed: true

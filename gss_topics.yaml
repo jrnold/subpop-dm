@@ -1,0 +1,91 @@
+# Topics for the 132 GSS 2022 test items, coded by hand from the question text on 2026-12-06,
+# before any group-level result was looked at. Input to `scripts/build_transfer_split.py` (the
+# context/target split of JRN-599/600) and to the topic breakdown of JRN-601.
+#
+# `partisan` is the a priori expectation, from Converse's attitude constraint (the reading Ku et
+# al. 2026, arXiv 2607.03091, give their predictability hierarchy): does party or ideology
+# structure the topic? high = a standard left-right issue; medium = partly; low = mostly not
+# (respondent circumstances, trust, well-being, background). It is a judgment, fixed here so the
+# breakdown can test it.
+#
+# `domain` groups topics into larger cells for reporting, since 132 items split into 19 topics
+# leaves small cells.
+
+abortion:
+  domain: moral_social
+  partisan: high
+  items: [abany, abdefect, abhlth, abnomore, abpoor, abrape, absingle]
+sexual_morality:
+  domain: moral_social
+  partisan: high
+  items: [homosex, xmarsex, pornlaw, xmovie, sexeduc, pillok, divlaw]
+end_of_life:
+  domain: moral_social
+  partisan: medium
+  items: [letdie1, suicide1, suicide2, suicide3, suicide4]
+family_views:
+  domain: moral_social
+  partisan: low
+  items: [aged, spanking]
+religion:
+  domain: religion
+  partisan: medium
+  items: [attend, bible, pray, reborn, relpersn, sprtprsn, postlife, savesoul, prayer]
+civil_liberties:
+  domain: rights_justice
+  partisan: medium
+  items: [colath, colcom, colrac, libcom, librac, spkath, spkcom, spkrac]
+crime_police_guns:
+  domain: rights_justice
+  partisan: high
+  items: [cappun, courts, gunlaw, owngun, hunt1, polabuse, polattak, polhitok]
+race:
+  domain: race_gender
+  partisan: high
+  items: [discaff, racdif1, racdif2, racdif3, racdif4, racwork, wlthblks, wlthhsps, wlthwhts]
+gender:
+  domain: race_gender
+  partisan: medium
+  items: [fechld, fefam, fehire, fepol, fepresch, discaffm, discaffw]
+confidence:
+  domain: government_spending
+  partisan: medium
+  items: [conarmy, conbus, conclerg, coneduc, confed, confinan, conjudge, conlabor, conlegis,
+          conmedic, conpress, consci, contv]
+spending:
+  domain: government_spending
+  partisan: high
+  items: [nataid, natarms, natchld, natcity, natdrug, nateduc, natenrgy, natenvir, natfare,
+          natheal, natmass, natpark, natrace, natroad, natsci, natsoc, natspac]
+policy_other:
+  domain: government_spending
+  partisan: medium
+  items: [grass, letin1a, uswary]
+economic_views:
+  domain: economy_work
+  partisan: high
+  items: [getahead, tax]
+econ_standing:
+  domain: economy_work
+  partisan: low
+  items: [finalter, finrela, incom16, satfin, kidssol, parsol, class, dwelown, dwelown16]
+work:
+  domain: economy_work
+  partisan: low
+  items: [jobfind, joblose, richwork, satjob, unemp, union1, wksub1, wrkgovt1, wrkgovt2, mawrkgrw]
+social_trust:
+  domain: trust_wellbeing
+  partisan: low
+  items: [trust, fair, helpful]
+wellbeing:
+  domain: trust_wellbeing
+  partisan: low
+  items: [happy, health, life]
+vote:
+  domain: vote_background
+  partisan: high
+  items: [pres16, if16who, vote16]
+background:
+  domain: vote_background
+  partisan: low
+  items: [born, granborn, marital, othlang, vetyears, webmob, news]

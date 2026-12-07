@@ -1,0 +1,844 @@
+{
+    "a_subpop_eval_test": {
+        "d3_zeroshot__none": {
+            "tvd": 0.18225,
+            "kl": 0.1457,
+            "excess_tvd": 0.15248,
+            "wd": 0.12803
+        },
+        "d3edge_zeroshot__none": {
+            "tvd": 0.35076,
+            "kl": 0.4633,
+            "excess_tvd": 0.32099,
+            "wd": 0.24524
+        },
+        "matcomp_lowrank_attr__none": {
+            "tvd": 0.03546,
+            "kl": 0.00625,
+            "excess_tvd": 0.00616,
+            "wd": 0.02543
+        },
+        "matcomp_lowrank_group__none": {
+            "tvd": 0.03387,
+            "kl": 0.0058,
+            "excess_tvd": 0.00457,
+            "wd": 0.024
+        },
+        "matcomp_ridge_all_attr__none": {
+            "tvd": 0.03333,
+            "kl": 0.00561,
+            "excess_tvd": 0.00404,
+            "wd": 0.0233
+        },
+        "matcomp_ridge_all_group__none": {
+            "tvd": 0.02803,
+            "kl": 0.00437,
+            "excess_tvd": -0.00127,
+            "wd": 0.0197
+        },
+        "matcomp_ridge_anchor_attr__none": {
+            "tvd": 0.03909,
+            "kl": 0.00883,
+            "excess_tvd": 0.0098,
+            "wd": 0.0263
+        },
+        "matcomp_ridge_anchor_group__none": {
+            "tvd": 0.03618,
+            "kl": 0.00762,
+            "excess_tvd": 0.00689,
+            "wd": 0.02439
+        },
+        "optionset_group_mean__A": {
+            "tvd": 0.28499,
+            "kl": 0.25867,
+            "excess_tvd": 0.25522,
+            "wd": 0.20442
+        },
+        "optionset_mean__A": {
+            "tvd": 0.28494,
+            "kl": 0.25833,
+            "excess_tvd": 0.25517,
+            "wd": 0.20436
+        },
+        "qwen27b_transfer_k0__none": {
+            "tvd": 0.13684,
+            "kl": 0.07866,
+            "excess_tvd": 0.1075,
+            "wd": 0.09626
+        },
+        "qwen27b_transfer_k1__none": {
+            "tvd": 0.0924,
+            "kl": 0.0413,
+            "excess_tvd": 0.0631,
+            "wd": 0.07341
+        },
+        "qwen27b_transfer_k3__none": {
+            "tvd": 0.09142,
+            "kl": 0.04064,
+            "excess_tvd": 0.06213,
+            "wd": 0.07374
+        },
+        "qwen27b_transfer_k8__none": {
+            "tvd": 0.08837,
+            "kl": 0.04035,
+            "excess_tvd": 0.05908,
+            "wd": 0.07041
+        },
+        "qwen27b_zeroshot_logprobs__none": {
+            "tvd": 0.2444,
+            "kl": 0.2631,
+            "excess_tvd": 0.21463,
+            "wd": 0.15701
+        },
+        "qwen27b_zeroshot_verbalized__none": {
+            "tvd": 0.1574,
+            "kl": 0.11092,
+            "excess_tvd": 0.12764,
+            "wd": 0.10974
+        },
+        "rung2_text__A": {
+            "tvd": 0.2559,
+            "kl": 0.2438,
+            "excess_tvd": 0.22613,
+            "wd": 0.17136
+        },
+        "rung2_topline__A": {
+            "tvd": 0.07646,
+            "kl": 0.03102,
+            "excess_tvd": 0.04669,
+            "wd": 0.05771
+        },
+        "rung3_d3__A": {
+            "tvd": 0.14448,
+            "kl": 0.08571,
+            "excess_tvd": 0.11471,
+            "wd": 0.09459
+        },
+        "rung3_d3edge__A": {
+            "tvd": 0.23386,
+            "kl": 0.18751,
+            "excess_tvd": 0.20409,
+            "wd": 0.16769
+        },
+        "rung3_qwen0_8b__A": {
+            "tvd": 0.21273,
+            "kl": 0.16554,
+            "excess_tvd": 0.18296,
+            "wd": 0.1515
+        },
+        "rung3_qwen27b__A": {
+            "tvd": 0.14896,
+            "kl": 0.08936,
+            "excess_tvd": 0.11919,
+            "wd": 0.10029
+        },
+        "rung3_qwen4b__A": {
+            "tvd": 0.16739,
+            "kl": 0.11188,
+            "excess_tvd": 0.13762,
+            "wd": 0.11038
+        },
+        "rung3_qwen4b_topline__A": {
+            "tvd": 0.05181,
+            "kl": 0.01305,
+            "excess_tvd": 0.02204,
+            "wd": 0.03702
+        },
+        "topline__none": {
+            "tvd": 0.06795,
+            "kl": 0.02241,
+            "excess_tvd": 0.03818,
+            "wd": 0.05155
+        },
+        "topline_shift__A": {
+            "tvd": 0.06862,
+            "kl": 0.02257,
+            "excess_tvd": 0.03885,
+            "wd": 0.0523
+        },
+        "uniform__none": {
+            "tvd": 0.2791,
+            "kl": 0.24522,
+            "excess_tvd": 0.24933,
+            "wd": 0.19788
+        }
+    },
+    "a_subpop_train": {
+        "optionset_group_mean__A": {
+            "tvd": 0.12925,
+            "kl": 0.08049,
+            "excess_tvd": 0.10614,
+            "wd": 0.09576
+        },
+        "optionset_mean__A": {
+            "tvd": 0.15244,
+            "kl": 0.09437,
+            "excess_tvd": 0.12934,
+            "wd": 0.11198
+        },
+        "persistence__none": {
+            "tvd": 0.07506,
+            "kl": 0.03746,
+            "excess_tvd": 0.05205,
+            "wd": 0.04848
+        },
+        "rung2_text__A": {
+            "tvd": 0.18864,
+            "kl": 0.12939,
+            "excess_tvd": 0.16553,
+            "wd": 0.13298
+        },
+        "rung2_topline__A": {
+            "tvd": 0.04667,
+            "kl": 0.01142,
+            "excess_tvd": 0.02356,
+            "wd": 0.03094
+        },
+        "topline__none": {
+            "tvd": 0.07659,
+            "kl": 0.03037,
+            "excess_tvd": 0.05348,
+            "wd": 0.05462
+        },
+        "topline_shift__A": {
+            "tvd": 0.04905,
+            "kl": 0.01683,
+            "excess_tvd": 0.02594,
+            "wd": 0.03504
+        },
+        "uniform__none": {
+            "tvd": 0.25847,
+            "kl": 0.21239,
+            "excess_tvd": 0.23536,
+            "wd": 0.18548
+        }
+    },
+    "b_new_questions_and_new_groups_test": {
+        "optionset_group_mean__B": {
+            "tvd": 0.23305,
+            "kl": 0.19558,
+            "excess_tvd": 0.20117,
+            "wd": 0.16157
+        },
+        "optionset_mean__B": {
+            "tvd": 0.23305,
+            "kl": 0.19558,
+            "excess_tvd": 0.20117,
+            "wd": 0.16157
+        },
+        "persistence__none": {
+            "tvd": 0.09276,
+            "kl": 0.04714,
+            "excess_tvd": 0.05978,
+            "wd": 0.05766
+        },
+        "rung2_text__B": {
+            "tvd": 0.22391,
+            "kl": 0.19226,
+            "excess_tvd": 0.19202,
+            "wd": 0.15616
+        },
+        "rung2_topline__B": {
+            "tvd": 0.08522,
+            "kl": 0.03435,
+            "excess_tvd": 0.05334,
+            "wd": 0.05712
+        },
+        "topline__none": {
+            "tvd": 0.09898,
+            "kl": 0.04978,
+            "excess_tvd": 0.0671,
+            "wd": 0.06886
+        },
+        "topline_shift__B": {
+            "tvd": 0.09898,
+            "kl": 0.04978,
+            "excess_tvd": 0.0671,
+            "wd": 0.06886
+        },
+        "uniform__none": {
+            "tvd": 0.26543,
+            "kl": 0.22528,
+            "excess_tvd": 0.23355,
+            "wd": 0.1902
+        }
+    },
+    "b_new_survey_test": {
+        "d3_zeroshot__none": {
+            "tvd": 0.18042,
+            "kl": 0.13953,
+            "excess_tvd": 0.14878,
+            "wd": 0.12435
+        },
+        "d3edge_zeroshot__none": {
+            "tvd": 0.35179,
+            "kl": 0.46792,
+            "excess_tvd": 0.32016,
+            "wd": 0.24295
+        },
+        "matcomp_lowrank_attr__none": {
+            "tvd": 0.03546,
+            "kl": 0.00625,
+            "excess_tvd": 0.00616,
+            "wd": 0.02543
+        },
+        "matcomp_lowrank_group__none": {
+            "tvd": 0.03387,
+            "kl": 0.0058,
+            "excess_tvd": 0.00457,
+            "wd": 0.024
+        },
+        "matcomp_ridge_all_attr__none": {
+            "tvd": 0.03333,
+            "kl": 0.00561,
+            "excess_tvd": 0.00404,
+            "wd": 0.0233
+        },
+        "matcomp_ridge_all_group__none": {
+            "tvd": 0.02803,
+            "kl": 0.00437,
+            "excess_tvd": -0.00127,
+            "wd": 0.0197
+        },
+        "matcomp_ridge_anchor_attr__none": {
+            "tvd": 0.03909,
+            "kl": 0.00883,
+            "excess_tvd": 0.0098,
+            "wd": 0.0263
+        },
+        "matcomp_ridge_anchor_group__none": {
+            "tvd": 0.03618,
+            "kl": 0.00762,
+            "excess_tvd": 0.00689,
+            "wd": 0.02439
+        },
+        "optionset_group_mean__B": {
+            "tvd": 0.28069,
+            "kl": 0.25098,
+            "excess_tvd": 0.24906,
+            "wd": 0.19747
+        },
+        "optionset_mean__B": {
+            "tvd": 0.28063,
+            "kl": 0.25086,
+            "excess_tvd": 0.24899,
+            "wd": 0.1974
+        },
+        "qwen27b_transfer_k0__none": {
+            "tvd": 0.13684,
+            "kl": 0.07866,
+            "excess_tvd": 0.1075,
+            "wd": 0.09626
+        },
+        "qwen27b_transfer_k1__none": {
+            "tvd": 0.0924,
+            "kl": 0.0413,
+            "excess_tvd": 0.0631,
+            "wd": 0.07341
+        },
+        "qwen27b_transfer_k3__none": {
+            "tvd": 0.09142,
+            "kl": 0.04064,
+            "excess_tvd": 0.06213,
+            "wd": 0.07374
+        },
+        "qwen27b_transfer_k8__none": {
+            "tvd": 0.08837,
+            "kl": 0.04035,
+            "excess_tvd": 0.05908,
+            "wd": 0.07041
+        },
+        "qwen27b_zeroshot_logprobs__none": {
+            "tvd": 0.2444,
+            "kl": 0.2631,
+            "excess_tvd": 0.21463,
+            "wd": 0.15701
+        },
+        "qwen27b_zeroshot_verbalized__none": {
+            "tvd": 0.1574,
+            "kl": 0.11092,
+            "excess_tvd": 0.12764,
+            "wd": 0.10974
+        },
+        "rung2_text__B": {
+            "tvd": 0.26466,
+            "kl": 0.27872,
+            "excess_tvd": 0.23302,
+            "wd": 0.18373
+        },
+        "rung2_topline__B": {
+            "tvd": 0.0657,
+            "kl": 0.0219,
+            "excess_tvd": 0.03406,
+            "wd": 0.04631
+        },
+        "topline__none": {
+            "tvd": 0.06473,
+            "kl": 0.02096,
+            "excess_tvd": 0.03309,
+            "wd": 0.04699
+        },
+        "topline_shift__B": {
+            "tvd": 0.06484,
+            "kl": 0.02088,
+            "excess_tvd": 0.03321,
+            "wd": 0.04711
+        },
+        "uniform__none": {
+            "tvd": 0.27786,
+            "kl": 0.24498,
+            "excess_tvd": 0.24622,
+            "wd": 0.19433
+        }
+    },
+    "b_new_wave_val": {
+        "optionset_group_mean__B": {
+            "tvd": 0.20644,
+            "kl": 0.17051,
+            "excess_tvd": 0.18484,
+            "wd": 0.15052
+        },
+        "optionset_mean__B": {
+            "tvd": 0.20901,
+            "kl": 0.16832,
+            "excess_tvd": 0.18741,
+            "wd": 0.15271
+        },
+        "persistence__none": {
+            "tvd": 0.07044,
+            "kl": 0.0355,
+            "excess_tvd": 0.05084,
+            "wd": 0.05109
+        },
+        "rung2_text__B": {
+            "tvd": 0.18201,
+            "kl": 0.14091,
+            "excess_tvd": 0.16042,
+            "wd": 0.13054
+        },
+        "rung2_topline__B": {
+            "tvd": 0.05095,
+            "kl": 0.01501,
+            "excess_tvd": 0.02936,
+            "wd": 0.03501
+        },
+        "topline__none": {
+            "tvd": 0.07463,
+            "kl": 0.03008,
+            "excess_tvd": 0.05304,
+            "wd": 0.05446
+        },
+        "topline_shift__B": {
+            "tvd": 0.0717,
+            "kl": 0.03212,
+            "excess_tvd": 0.0501,
+            "wd": 0.05204
+        },
+        "uniform__none": {
+            "tvd": 0.25682,
+            "kl": 0.21724,
+            "excess_tvd": 0.23522,
+            "wd": 0.1896
+        }
+    },
+    "b_new_wave_novel_items_test": {
+        "optionset_group_mean__B": {
+            "tvd": 0.26885,
+            "kl": 0.24892,
+            "excess_tvd": 0.24568,
+            "wd": 0.20029
+        },
+        "optionset_mean__B": {
+            "tvd": 0.26691,
+            "kl": 0.24116,
+            "excess_tvd": 0.24374,
+            "wd": 0.19859
+        },
+        "persistence__none": {
+            "tvd": 0.09492,
+            "kl": 0.05135,
+            "excess_tvd": 0.06898,
+            "wd": 0.06064
+        },
+        "rung2_text__B": {
+            "tvd": 0.2371,
+            "kl": 0.21992,
+            "excess_tvd": 0.21393,
+            "wd": 0.17497
+        },
+        "rung2_topline__B": {
+            "tvd": 0.06162,
+            "kl": 0.02223,
+            "excess_tvd": 0.03844,
+            "wd": 0.04273
+        },
+        "topline__none": {
+            "tvd": 0.06873,
+            "kl": 0.02604,
+            "excess_tvd": 0.04556,
+            "wd": 0.04964
+        },
+        "topline_shift__B": {
+            "tvd": 0.07212,
+            "kl": 0.0319,
+            "excess_tvd": 0.04894,
+            "wd": 0.05264
+        },
+        "uniform__none": {
+            "tvd": 0.2678,
+            "kl": 0.22312,
+            "excess_tvd": 0.24462,
+            "wd": 0.19663
+        }
+    },
+    "b_new_wave_repeated_items_test": {
+        "optionset_group_mean__B": {
+            "tvd": 0.17091,
+            "kl": 0.11919,
+            "excess_tvd": 0.14817,
+            "wd": 0.13203
+        },
+        "optionset_mean__B": {
+            "tvd": 0.17364,
+            "kl": 0.11498,
+            "excess_tvd": 0.1509,
+            "wd": 0.13438
+        },
+        "persistence__none": {
+            "tvd": 0.0999,
+            "kl": 0.09295,
+            "excess_tvd": 0.0765,
+            "wd": 0.07151
+        },
+        "rung2_text__B": {
+            "tvd": 0.12934,
+            "kl": 0.07845,
+            "excess_tvd": 0.1066,
+            "wd": 0.09923
+        },
+        "rung2_topline__B": {
+            "tvd": 0.0487,
+            "kl": 0.01483,
+            "excess_tvd": 0.02596,
+            "wd": 0.03495
+        },
+        "topline__none": {
+            "tvd": 0.07701,
+            "kl": 0.03164,
+            "excess_tvd": 0.05426,
+            "wd": 0.05841
+        },
+        "topline_shift__B": {
+            "tvd": 0.07512,
+            "kl": 0.03725,
+            "excess_tvd": 0.05238,
+            "wd": 0.05736
+        },
+        "uniform__none": {
+            "tvd": 0.25342,
+            "kl": 0.20762,
+            "excess_tvd": 0.23068,
+            "wd": 0.19666
+        }
+    },
+    "b_same_wave_intersections_test": {
+        "optionset_group_mean__B": {
+            "tvd": 0.18384,
+            "kl": 0.13109,
+            "excess_tvd": 0.14946,
+            "wd": 0.13598
+        },
+        "optionset_mean__B": {
+            "tvd": 0.18384,
+            "kl": 0.13109,
+            "excess_tvd": 0.14946,
+            "wd": 0.13598
+        },
+        "persistence__none": {
+            "tvd": 0.08239,
+            "kl": 0.0446,
+            "excess_tvd": 0.04903,
+            "wd": 0.05324
+        },
+        "rung2_text__B": {
+            "tvd": 0.12882,
+            "kl": 0.06754,
+            "excess_tvd": 0.09443,
+            "wd": 0.08952
+        },
+        "rung2_topline__B": {
+            "tvd": 0.07929,
+            "kl": 0.02836,
+            "excess_tvd": 0.04491,
+            "wd": 0.05383
+        },
+        "topline__none": {
+            "tvd": 0.11453,
+            "kl": 0.05997,
+            "excess_tvd": 0.08015,
+            "wd": 0.08232
+        },
+        "topline_shift__B": {
+            "tvd": 0.11453,
+            "kl": 0.05997,
+            "excess_tvd": 0.08015,
+            "wd": 0.08232
+        },
+        "uniform__none": {
+            "tvd": 0.28,
+            "kl": 0.24727,
+            "excess_tvd": 0.24561,
+            "wd": 0.20277
+        }
+    },
+    "b_same_wave_new_groups_test": {
+        "optionset_group_mean__B": {
+            "tvd": 0.15614,
+            "kl": 0.10037,
+            "excess_tvd": 0.12912,
+            "wd": 0.11517
+        },
+        "optionset_mean__B": {
+            "tvd": 0.15614,
+            "kl": 0.10037,
+            "excess_tvd": 0.12912,
+            "wd": 0.11517
+        },
+        "persistence__none": {
+            "tvd": 0.07066,
+            "kl": 0.03101,
+            "excess_tvd": 0.04431,
+            "wd": 0.04638
+        },
+        "rung2_text__B": {
+            "tvd": 0.1113,
+            "kl": 0.05218,
+            "excess_tvd": 0.08429,
+            "wd": 0.07703
+        },
+        "rung2_topline__B": {
+            "tvd": 0.06618,
+            "kl": 0.02028,
+            "excess_tvd": 0.03916,
+            "wd": 0.04432
+        },
+        "topline__none": {
+            "tvd": 0.07461,
+            "kl": 0.03195,
+            "excess_tvd": 0.04759,
+            "wd": 0.05234
+        },
+        "topline_shift__B": {
+            "tvd": 0.07461,
+            "kl": 0.03195,
+            "excess_tvd": 0.04759,
+            "wd": 0.05234
+        },
+        "uniform__none": {
+            "tvd": 0.2553,
+            "kl": 0.20828,
+            "excess_tvd": 0.22828,
+            "wd": 0.18417
+        }
+    },
+    "b_same_wave_new_groups_val": {
+        "optionset_group_mean__B": {
+            "tvd": 0.1417,
+            "kl": 0.08384,
+            "excess_tvd": 0.11092,
+            "wd": 0.10268
+        },
+        "optionset_mean__B": {
+            "tvd": 0.1417,
+            "kl": 0.08384,
+            "excess_tvd": 0.11092,
+            "wd": 0.10268
+        },
+        "persistence__none": {
+            "tvd": 0.07204,
+            "kl": 0.03094,
+            "excess_tvd": 0.04197,
+            "wd": 0.047
+        },
+        "rung2_text__B": {
+            "tvd": 0.09794,
+            "kl": 0.03973,
+            "excess_tvd": 0.06717,
+            "wd": 0.0658
+        },
+        "rung2_topline__B": {
+            "tvd": 0.05806,
+            "kl": 0.01618,
+            "excess_tvd": 0.02728,
+            "wd": 0.03759
+        },
+        "topline__none": {
+            "tvd": 0.05791,
+            "kl": 0.01653,
+            "excess_tvd": 0.02713,
+            "wd": 0.03714
+        },
+        "topline_shift__B": {
+            "tvd": 0.05791,
+            "kl": 0.01653,
+            "excess_tvd": 0.02713,
+            "wd": 0.03714
+        },
+        "uniform__none": {
+            "tvd": 0.24462,
+            "kl": 0.19332,
+            "excess_tvd": 0.21385,
+            "wd": 0.17371
+        }
+    },
+    "b_same_wave_new_questions_test": {
+        "optionset_group_mean__B": {
+            "tvd": 0.21639,
+            "kl": 0.17794,
+            "excess_tvd": 0.19169,
+            "wd": 0.14943
+        },
+        "optionset_mean__B": {
+            "tvd": 0.21603,
+            "kl": 0.16916,
+            "excess_tvd": 0.19134,
+            "wd": 0.14887
+        },
+        "persistence__none": {
+            "tvd": 0.08581,
+            "kl": 0.04105,
+            "excess_tvd": 0.06032,
+            "wd": 0.05381
+        },
+        "rung2_text__B": {
+            "tvd": 0.20867,
+            "kl": 0.1699,
+            "excess_tvd": 0.18397,
+            "wd": 0.14538
+        },
+        "rung2_topline__B": {
+            "tvd": 0.0552,
+            "kl": 0.01672,
+            "excess_tvd": 0.0305,
+            "wd": 0.03631
+        },
+        "topline__none": {
+            "tvd": 0.07698,
+            "kl": 0.03132,
+            "excess_tvd": 0.05229,
+            "wd": 0.05367
+        },
+        "topline_shift__B": {
+            "tvd": 0.07943,
+            "kl": 0.03929,
+            "excess_tvd": 0.05473,
+            "wd": 0.05583
+        },
+        "uniform__none": {
+            "tvd": 0.2527,
+            "kl": 0.20402,
+            "excess_tvd": 0.228,
+            "wd": 0.17966
+        }
+    },
+    "b_same_wave_new_questions_val": {
+        "optionset_group_mean__B": {
+            "tvd": 0.23273,
+            "kl": 0.19564,
+            "excess_tvd": 0.20856,
+            "wd": 0.16426
+        },
+        "optionset_mean__B": {
+            "tvd": 0.23465,
+            "kl": 0.19417,
+            "excess_tvd": 0.21048,
+            "wd": 0.16567
+        },
+        "persistence__none": {
+            "tvd": 0.06326,
+            "kl": 0.0202,
+            "excess_tvd": 0.03967,
+            "wd": 0.0401
+        },
+        "rung2_text__B": {
+            "tvd": 0.21634,
+            "kl": 0.17814,
+            "excess_tvd": 0.19218,
+            "wd": 0.15329
+        },
+        "rung2_topline__B": {
+            "tvd": 0.05915,
+            "kl": 0.01932,
+            "excess_tvd": 0.03498,
+            "wd": 0.03873
+        },
+        "topline__none": {
+            "tvd": 0.07518,
+            "kl": 0.03043,
+            "excess_tvd": 0.05101,
+            "wd": 0.05092
+        },
+        "topline_shift__B": {
+            "tvd": 0.07337,
+            "kl": 0.0303,
+            "excess_tvd": 0.0492,
+            "wd": 0.05001
+        },
+        "uniform__none": {
+            "tvd": 0.26652,
+            "kl": 0.22132,
+            "excess_tvd": 0.24236,
+            "wd": 0.19042
+        }
+    },
+    "b_train": {
+        "optionset_group_mean__B": {
+            "tvd": 0.13103,
+            "kl": 0.0823,
+            "excess_tvd": 0.10682,
+            "wd": 0.09753
+        },
+        "optionset_mean__B": {
+            "tvd": 0.15326,
+            "kl": 0.09583,
+            "excess_tvd": 0.12906,
+            "wd": 0.11326
+        },
+        "persistence__none": {
+            "tvd": 0.06965,
+            "kl": 0.03191,
+            "excess_tvd": 0.04617,
+            "wd": 0.04567
+        },
+        "rung2_text__B": {
+            "tvd": 0.10017,
+            "kl": 0.04228,
+            "excess_tvd": 0.07597,
+            "wd": 0.0692
+        },
+        "rung2_topline__B": {
+            "tvd": 0.03748,
+            "kl": 0.00709,
+            "excess_tvd": 0.01327,
+            "wd": 0.02409
+        },
+        "topline__none": {
+            "tvd": 0.07545,
+            "kl": 0.03001,
+            "excess_tvd": 0.05125,
+            "wd": 0.05397
+        },
+        "topline_shift__B": {
+            "tvd": 0.04925,
+            "kl": 0.01709,
+            "excess_tvd": 0.02505,
+            "wd": 0.03504
+        },
+        "uniform__none": {
+            "tvd": 0.25533,
+            "kl": 0.20732,
+            "excess_tvd": 0.23112,
+            "wd": 0.18354
+        }
+    }
+}

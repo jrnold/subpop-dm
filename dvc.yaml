@@ -1,0 +1,411 @@
+stages:
+  # Stages depend on the runtime packages only, so adding a dev tool doesn't make them stale.
+  runtime-lock:
+    cmd: uv export --no-dev --frozen --no-header --no-emit-project -o requirements.lock
+    deps:
+    - uv.lock
+    outs:
+    - requirements.lock:
+        cache: false
+
+  extract_raw:
+    cmd: python3 -I scripts/extract_raw.py
+    deps:
+    - data/raw/gss
+    - data/raw/pew
+    - data/raw/subpop-repo
+    - scripts/extract_raw.py
+    outs:
+    - data/interim/subpop
+
+  items:
+    cmd: uv run --frozen python scripts/build_items.py
+    params:
+    - items
+    deps:
+    - data/interim/subpop
+    - requirements.lock
+    - scripts/build_items.py
+    - src/subpopdm/items.py
+    - src/subpopdm/options.py
+    - ordinal_sets.yaml
+    - src/subpopdm/text.py
+    - src/subpopdm/universe.py
+    - src/subpopdm/io.py
+    - src/subpopdm/paths.py
+    outs:
+    - data/processed/items.parquet
+
+  shares:
+    cmd: uv run --frozen python scripts/build_shares.py
+    params:
+    - shares
+    deps:
+    - data/interim/subpop
+    - data/processed/items.parquet
+    - requirements.lock
+    - scripts/build_shares.py
+    - src/subpopdm/groups.py
+    - src/subpopdm/items.py
+    - src/subpopdm/metrics.py
+    - src/subpopdm/options.py
+    - src/subpopdm/shares.py
+    - src/subpopdm/io.py
+    - src/subpopdm/paths.py
+    outs:
+    - data/processed/shares.parquet
+    - data/processed/groups.parquet
+    - data/interim/bootstrap
+
+  splits:
+    cmd: uv run --frozen python scripts/build_splits.py
+    params:
+    - splits
+    deps:
+    - data/processed/items.parquet
+    - data/processed/groups.parquet
+    - near_duplicates.yaml
+    - requirements.lock
+    - scripts/build_splits.py
+    - src/subpopdm/splits.py
+    - src/subpopdm/options.py
+    - src/subpopdm/groups.py
+    - src/subpopdm/io.py
+    - src/subpopdm/paths.py
+    outs:
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+
+  # Counts only, no shares, so the CSVs can live in git.
+  split_report:
+    cmd: uv run --frozen python scripts/split_report.py
+    deps:
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - scripts/split_report.py
+    - src/subpopdm/cases.py
+    - src/subpopdm/splits.py
+    outs:
+    - results/splits/cases.csv:
+        cache: false
+    - results/splits/leakage.csv:
+        cache: false
+    - results/splits/complements.csv:
+        cache: false
+
+  features:
+    cmd: uv run --frozen python scripts/build_features.py
+    params:
+    - features
+    deps:
+    - data/processed/items.parquet
+    - data/processed/groups.parquet
+    - requirements.lock
+    - scripts/build_features.py
+    - src/subpopdm/features.py
+    - src/subpopdm/io.py
+    - src/subpopdm/paths.py
+    outs:
+    - data/processed/features
+
+  baselines:
+    cmd: uv run --frozen python scripts/run_baselines.py
+    params:
+    - baselines
+    deps:
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/run_baselines.py
+    - src/subpopdm/baselines.py
+    - src/subpopdm/cells.py
+    - src/subpopdm/options.py
+    - src/subpopdm/io.py
+    - src/subpopdm/paths.py
+    outs:
+    - data/processed/predictions/baselines
+
+  decisionformer:
+    cmd: uv run --frozen python scripts/export_decisionformer.py
+    params:
+    - rung2.min_n_eff
+    deps:
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - scripts/export_decisionformer.py
+    - src/subpopdm/cells.py
+    - src/subpopdm/features.py
+    outs:
+    - data/processed/decisionformer/protocol_a
+
+  decisionformer_topline:
+    cmd: uv run --frozen python scripts/export_decisionformer.py --topline
+    params:
+    - rung2.min_n_eff
+    deps:
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - scripts/export_decisionformer.py
+    - src/subpopdm/cells.py
+    - src/subpopdm/features.py
+    outs:
+    - data/processed/decisionformer/protocol_a_topline
+
+  rung2:
+    matrix:
+      variant: [text, topline]
+      train_set: [A, B]
+    cmd: >-
+      uv run --frozen python scripts/train_rung2.py
+      --variant ${item.variant} --train-set ${item.train_set}
+    params:
+    - rung2
+    deps:
+    - data/processed/features
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/train_rung2.py
+    - src/subpopdm/rung2.py
+    - src/subpopdm/cells.py
+    - src/subpopdm/options.py
+    - src/subpopdm/features.py
+    outs:
+    - data/processed/predictions/rung2/${item.variant}__${item.train_set}.parquet
+    - data/models/rung2/${item.variant}__${item.train_set}.pt
+    metrics:
+    - results/rung2/${item.variant}__${item.train_set}/metrics.json:
+        cache: false
+    plots:
+    - results/rung2/${item.variant}__${item.train_set}/plots/metrics:
+        cache: false
+        x: step
+
+  # Rung 3: DecisionFormer runs trained on Kaggle and Colab. Frozen,
+  # since they can't be rerun locally; to refresh: dvc unfreeze, dvc repro, dvc freeze.
+  rung3_run:
+    matrix:
+      run: [small, medium, large, edge, d3, medium_topline]
+    cmd: uv run --frozen python scripts/fetch_rung3.py --run ${item.run}
+    frozen: true
+    deps:
+    - scripts/fetch_rung3.py
+    outs:
+    - data/models/rung3/${item.run}
+    - data/interim/rung3/${item.run}
+
+  rung3_predictions:
+    matrix:
+      run: [small, medium, large, edge, d3, medium_topline]
+    cmd: uv run --frozen python scripts/rung3_predictions.py --run ${item.run}
+    deps:
+    - data/interim/rung3/${item.run}
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/rung3_predictions.py
+    - src/subpopdm/cells.py
+    outs:
+    - data/processed/predictions/rung3/${item.run}__A.parquet
+
+  # SubPOP's zero-shot baseline with Qwen3.8-27B via OpenRouter: first-token log-probabilities
+  # and a directly requested (verbalized) distribution. Paid API calls, so frozen.
+  zeroshot_openrouter:
+    matrix:
+      method: [logprobs, verbalized]
+    cmd: uv run --frozen python scripts/zeroshot_openrouter.py --method ${item.method}
+    frozen: true
+    deps:
+    - scripts/zeroshot_openrouter.py
+    outs:
+    - data/interim/zeroshot/qwen__qwen3.8-27b__${item.method}.jsonl
+
+  zeroshot_predictions:
+    matrix:
+      method: [logprobs, verbalized]
+    cmd: >-
+      uv run --frozen python scripts/zeroshot_predictions.py
+      --source data/interim/zeroshot/qwen__qwen3.8-27b__${item.method}.jsonl
+      --model qwen27b_zeroshot_${item.method}
+    deps:
+    - data/interim/zeroshot/qwen__qwen3.8-27b__${item.method}.jsonl
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/zeroshot_predictions.py
+    - src/subpopdm/cells.py
+    outs:
+    - data/processed/predictions/zeroshot/qwen27b_zeroshot_${item.method}__none.parquet
+
+  # The group-level Set A/Set B protocol, zero-shot (JRN-600): topline and the group's shares on
+  # k context items in the prompt. Paid API calls, so frozen.
+  zeroshot_transfer:
+    matrix:
+      k: [0, 1, 3, 8]
+    cmd: uv run --frozen python scripts/zeroshot_transfer.py --k ${item.k}
+    frozen: true
+    deps:
+    - scripts/zeroshot_transfer.py
+    - gss_transfer_split.yaml
+    outs:
+    - data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k${item.k}.jsonl
+
+  zeroshot_transfer_predictions:
+    matrix:
+      k: [0, 1, 3, 8]
+    cmd: >-
+      uv run --frozen python scripts/zeroshot_predictions.py
+      --source data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k${item.k}.jsonl
+      --model qwen27b_transfer_k${item.k}
+    deps:
+    - data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k${item.k}.jsonl
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/zeroshot_predictions.py
+    - src/subpopdm/cells.py
+    outs:
+    - data/processed/predictions/zeroshot/qwen27b_transfer_k${item.k}__none.parquet
+
+  # The untouched Decision 3.0 checkpoints on GSS, from the d3 fine-tune runs' first step.
+  zeroshot_d3:
+    matrix:
+      run: [d3edge, d3]
+    cmd: uv run --frozen python scripts/fetch_d3_zeroshot.py --run ${item.run}
+    frozen: true
+    deps:
+    - scripts/fetch_d3_zeroshot.py
+    outs:
+    - data/interim/zeroshot/${item.run}__zeroshot.jsonl
+
+  zeroshot_d3_predictions:
+    matrix:
+      run: [d3edge, d3]
+    cmd: >-
+      uv run --frozen python scripts/zeroshot_predictions.py
+      --source data/interim/zeroshot/${item.run}__zeroshot.jsonl
+      --model ${item.run}_zeroshot
+    deps:
+    - data/interim/zeroshot/${item.run}__zeroshot.jsonl
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/zeroshot_predictions.py
+    - src/subpopdm/cells.py
+    outs:
+    - data/processed/predictions/zeroshot/${item.run}_zeroshot__none.parquet
+
+  # LLM-free baselines for group differences on the GSS target items (JRN-599). The split of
+  # GSS items into context and target is fixed in gss_transfer_split.yaml.
+  matrix_completion:
+    cmd: uv run --frozen python scripts/matrix_completion.py
+    deps:
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - gss_transfer_split.yaml
+    - requirements.lock
+    - scripts/matrix_completion.py
+    - src/subpopdm/cells.py
+    - src/subpopdm/transfer.py
+    outs:
+    - data/processed/predictions/matcomp
+
+  # Per-cell scores stay private; the summary holds means only, so it can live in git.
+  scores:
+    cmd: uv run --frozen python scripts/score.py
+    params:
+    - scores
+    deps:
+    - data/processed/predictions
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/score.py
+    - src/subpopdm/cases.py
+    - src/subpopdm/cells.py
+    - src/subpopdm/options.py
+    - src/subpopdm/metrics.py
+    outs:
+    - data/processed/scores.parquet
+    - results/scores/summary.csv:
+        cache: false
+    metrics:
+    - results/scores/dvclive/metrics.json:
+        cache: false
+  group_decomposition:
+    cmd: uv run --frozen python scripts/group_decomposition.py
+    deps:
+    - data/processed/predictions
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/group_decomposition.py
+    - src/subpopdm/cells.py
+    outs:
+    - results/scores/group_decomposition.csv:
+        cache: false
+
+  # Every model on the GSS target items, paired on the same cells (JRN-599, JRN-600).
+  transfer_report:
+    cmd: uv run --frozen python scripts/transfer_report.py
+    params:
+    - scores
+    deps:
+    - data/processed/predictions
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - gss_transfer_split.yaml
+    - requirements.lock
+    - scripts/group_decomposition.py
+    - scripts/score.py
+    - scripts/transfer_report.py
+    - src/subpopdm/cells.py
+    - src/subpopdm/metrics.py
+    - src/subpopdm/options.py
+    outs:
+    - results/scores/transfer_target.csv:
+        cache: false
+
+  # Group-difference part of the GSS error by topic and grouping variable (JRN-601).
+  group_difference_breakdown:
+    cmd: uv run --frozen python scripts/group_difference_breakdown.py
+    deps:
+    - data/processed/predictions
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - gss_topics.yaml
+    - requirements.lock
+    - scripts/group_decomposition.py
+    - scripts/group_difference_breakdown.py
+    - src/subpopdm/cells.py
+    outs:
+    - results/scores/group_difference_breakdown.csv:
+        cache: false

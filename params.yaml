@@ -1,0 +1,94 @@
+# Settings for the items, shares and splits stages. Each stage lists the keys it reads.
+
+items:
+  # Annual Profile waves hold demographics and profile items, not opinion questions.
+  exclude_waves: [133, 150]
+  max_substantive_options: 10
+  min_substantive_options: 2
+  # An item asked of at least this share of the wave counts as asked of everyone.
+  ask_all_share: 0.98
+  # A variable "determines" an item's universe when asked status is this pure within its values.
+  universe_purity: 0.99
+  # Without a determining variable, missingness counts as random when the asked and not-asked
+  # respondents differ by at most this much on any of the check variables' shares.
+  random_max_diff: 0.04
+  # Qkey prefixes that SubPOP drops because they are demographic labels (party leaners).
+  exclude_prefixes: [PARTYLN]
+  # Keep skip-logic items whose universe is a demographic (an F_* variable such as party lean,
+  # citizenship, marital status) and put the universe in the item's text ("Asked only of ...").
+  # Off: those items are dropped. Turning it on changes the item set, so splits, shares and
+  # everything after them; the frozen rung 3 runs were trained without them.
+  demographic_skip: false
+  # Items asked of less than this share of the wave stay dropped (near-empty variables).
+  demographic_skip_min_asked: 0.02
+
+shares:
+  seed: 20261128
+  n_boot: 200
+  # Store every cell with at least one respondent. Sample-size filters are applied downstream.
+  min_n_store: 1
+  # Cells at or above this Kish effective n get usable = true. A flag only; nothing is dropped.
+  min_n_eff: 100
+  # Two-way intersections to build, as pairs of attributes.
+  intersections:
+    - [POLPARTY, AGE]
+    - [RACE, EDUCATION]
+
+splits:
+  seed: 20261128
+  # Fractions of question stems per wave for train / validation / test.
+  stem_fractions: [0.8, 0.1, 0.1]
+  # New-wave case: waves up to train_max_wave train, val waves validate, test waves test.
+  train_max_wave: 154
+  val_waves: [155, 156, 157, 158, 159]
+  test_min_wave: 161
+  # Same-wave, new-group case. Whole attributes held out, split between validation and test.
+  heldout_attributes:
+    val: [INCOME]
+    test: [AGE]
+  # Levels of seen attributes held out. At least two per attribute, so that Overall plus the
+  # training levels never pins down a single held-out level.
+  heldout_levels:
+    val:
+      POLPARTY: [Independent, Something else]
+      RELIG: [Mormon, Orthodox, Buddhist]
+    test:
+      POLIDEOLOGY: [Very liberal, Very conservative]
+      CREGION: [Midwest, West]
+      EDUCATION: ["Some college, no degree", "Associate's degree"]
+      RELIG: [Agnostic, Other, Nothing in particular]
+
+baselines:
+  # Training cells need at least this Kish n_eff to enter a baseline's means.
+  min_n_eff_train: 100
+  # Added to shares before taking log-ratios in topline_shift.
+  shift_eps: 0.01
+
+scores:
+  # Added to predicted shares before KL, then renormalized.
+  kl_eps: 0.0001
+
+features:
+  model: nomic-ai/modernbert-embed-base
+  revision: d556a88e332558790b210f7bdbe87da2fa94a8d8
+  # Nomic's task prefix for embeddings used as classifier inputs.
+  prefix: "classification: "
+  batch_size: 64
+  device: mps
+
+rung2:
+  seed: 20261128
+  device: mps
+  # Training and validation cells need at least this Kish n_eff.
+  min_n_eff: 100
+  # Added to the topline shares before taking logs in the topline variant.
+  topline_eps: 0.01
+  dim: 256
+  hidden: 512
+  dropout: 0.1
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 512
+  eval_batch_size: 8192
+  max_epochs: 40
+  patience: 4

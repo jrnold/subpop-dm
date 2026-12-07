@@ -1,0 +1,6 @@
+outs:
+- md5: 1e05606a5eb461165765737d547895ba.dir
+  size: 293732349
+  nfiles: 89
+  hash: md5
+  path: pew

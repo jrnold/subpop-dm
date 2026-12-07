@@ -1,0 +1,1909 @@
+schema: '2.0'
+stages:
+  extract_raw:
+    cmd: python3 -I scripts/extract_raw.py
+    deps:
+    - path: data/raw/gss
+      hash: md5
+      md5: 86d876e0dd714a3e34d7d30029149271.dir
+      size: 6138410
+      nfiles: 1
+    - path: data/raw/pew
+      hash: md5
+      md5: 1e05606a5eb461165765737d547895ba.dir
+      size: 293732349
+      nfiles: 89
+    - path: data/raw/subpop-repo
+      hash: md5
+      md5: e825f0e7406e2edad8b9e0f22b0f3692.dir
+      size: 10907864
+      nfiles: 10
+    - path: scripts/extract_raw.py
+      hash: md5
+      md5: e8643d276de1ba51b9c2051ca0d5e720
+      size: 2175
+    outs:
+    - path: data/interim/subpop
+      hash: md5
+      md5: 2f518608f889894983bdcf567a658205.dir
+      size: 159677389
+      nfiles: 99
+  runtime-lock:
+    cmd: uv export --no-dev --frozen --no-header --no-emit-project -o 
+      requirements.lock
+    deps:
+    - path: uv.lock
+      hash: md5
+      md5: a81199dc2222c4893b7e45be11e81652
+      size: 750911
+    outs:
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+  items:
+    cmd: uv run --frozen python scripts/build_items.py
+    deps:
+    - path: data/interim/subpop
+      hash: md5
+      md5: 2f518608f889894983bdcf567a658205.dir
+      size: 159677389
+      nfiles: 99
+    - path: ordinal_sets.yaml
+      hash: md5
+      md5: 3c80b1167c2190d781609d7eec3a41fc
+      size: 361916
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/build_items.py
+      hash: md5
+      md5: bbd88e2219bc57c1de03025248b8a3fe
+      size: 782
+    - path: src/subpopdm/io.py
+      hash: md5
+      md5: 3ac47265e1e36f579d7e50397030eb29
+      size: 697
+    - path: src/subpopdm/items.py
+      hash: md5
+      md5: 5391eec7e501b804c587bbae96c4e766
+      size: 12157
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    - path: src/subpopdm/paths.py
+      hash: md5
+      md5: d20c6fc6a9fb50432b6fa72c3d04b4a0
+      size: 807
+    - path: src/subpopdm/text.py
+      hash: md5
+      md5: 8a81185a8e486607617b801874499951
+      size: 4449
+    - path: src/subpopdm/universe.py
+      hash: md5
+      md5: 3ed48a79e8a0722f797ef7231c7212b6
+      size: 6992
+    params:
+      params.yaml:
+        items:
+          exclude_waves:
+          - 133
+          - 150
+          max_substantive_options: 10
+          min_substantive_options: 2
+          ask_all_share: 0.98
+          universe_purity: 0.99
+          random_max_diff: 0.04
+          exclude_prefixes:
+          - PARTYLN
+          demographic_skip: false
+          demographic_skip_min_asked: 0.02
+    outs:
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+  shares:
+    cmd: uv run --frozen python scripts/build_shares.py
+    deps:
+    - path: data/interim/subpop
+      hash: md5
+      md5: 2f518608f889894983bdcf567a658205.dir
+      size: 159677389
+      nfiles: 99
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/build_shares.py
+      hash: md5
+      md5: 4361a363020f90298e6aec5009058e0f
+      size: 4816
+    - path: src/subpopdm/groups.py
+      hash: md5
+      md5: a47d6c1e3f78d18d9aa2242d6a2cb1fa
+      size: 9110
+    - path: src/subpopdm/io.py
+      hash: md5
+      md5: 3ac47265e1e36f579d7e50397030eb29
+      size: 697
+    - path: src/subpopdm/items.py
+      hash: md5
+      md5: 5391eec7e501b804c587bbae96c4e766
+      size: 12157
+    - path: src/subpopdm/metrics.py
+      hash: md5
+      md5: 72348fa3ef62ea792d0288cde34ed381
+      size: 4558
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    - path: src/subpopdm/paths.py
+      hash: md5
+      md5: d20c6fc6a9fb50432b6fa72c3d04b4a0
+      size: 807
+    - path: src/subpopdm/shares.py
+      hash: md5
+      md5: 0d530c51b7ecadf499b46f7435e022f2
+      size: 5924
+    params:
+      params.yaml:
+        shares:
+          seed: 20261128
+          n_boot: 200
+          min_n_store: 1
+          min_n_eff: 100
+          intersections:
+          - - POLPARTY
+            - AGE
+          - - RACE
+            - EDUCATION
+    outs:
+    - path: data/interim/bootstrap
+      hash: md5
+      md5: 355ab11bd542bca30eb3b3d6df410d7d.dir
+      size: 51822603
+      nfiles: 86
+    - path: data/processed/groups.parquet
+      hash: md5
+      md5: 53c6d20b1311af8514efc50b6822704e
+      size: 5182
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+  splits:
+    cmd: uv run --frozen python scripts/build_splits.py
+    deps:
+    - path: data/processed/groups.parquet
+      hash: md5
+      md5: 53c6d20b1311af8514efc50b6822704e
+      size: 5182
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: near_duplicates.yaml
+      hash: md5
+      md5: 30a61faa695c5b31ebbe7beeeb1fed3f
+      size: 47505
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/build_splits.py
+      hash: md5
+      md5: dbab94e5bbb09ffc29c33239dc512970
+      size: 1009
+    - path: src/subpopdm/groups.py
+      hash: md5
+      md5: a47d6c1e3f78d18d9aa2242d6a2cb1fa
+      size: 9110
+    - path: src/subpopdm/io.py
+      hash: md5
+      md5: 3ac47265e1e36f579d7e50397030eb29
+      size: 697
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    - path: src/subpopdm/paths.py
+      hash: md5
+      md5: d20c6fc6a9fb50432b6fa72c3d04b4a0
+      size: 807
+    - path: src/subpopdm/splits.py
+      hash: md5
+      md5: 10c3b27a9da96a14a609c1a67de787c4
+      size: 7878
+    params:
+      params.yaml:
+        splits:
+          seed: 20261128
+          stem_fractions:
+          - 0.8
+          - 0.1
+          - 0.1
+          train_max_wave: 154
+          val_waves:
+          - 155
+          - 156
+          - 157
+          - 158
+          - 159
+          test_min_wave: 161
+          heldout_attributes:
+            val:
+            - INCOME
+            test:
+            - AGE
+          heldout_levels:
+            val:
+              POLPARTY:
+              - Independent
+              - Something else
+              RELIG:
+              - Mormon
+              - Orthodox
+              - Buddhist
+            test:
+              POLIDEOLOGY:
+              - Very liberal
+              - Very conservative
+              CREGION:
+              - Midwest
+              - West
+              EDUCATION:
+              - Some college, no degree
+              - Associate's degree
+              RELIG:
+              - Agnostic
+              - Other
+              - Nothing in particular
+    outs:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+  split_report:
+    cmd: uv run --frozen python scripts/split_report.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: scripts/split_report.py
+      hash: md5
+      md5: e5ab7deb4cd33f69953d98e2be9c6a37
+      size: 2275
+    - path: src/subpopdm/cases.py
+      hash: md5
+      md5: 9b137db03ceae74f214440c8db55037f
+      size: 2314
+    - path: src/subpopdm/splits.py
+      hash: md5
+      md5: 10c3b27a9da96a14a609c1a67de787c4
+      size: 7878
+    outs:
+    - path: results/splits/cases.csv
+      hash: md5
+      md5: 876ce281d6a0210aa61ece5b8e0ca948
+      size: 670
+    - path: results/splits/complements.csv
+      hash: md5
+      md5: 06da780d9cf857b9fa2d93703df2359a
+      size: 505
+    - path: results/splits/leakage.csv
+      hash: md5
+      md5: 07838ea899ff9808f9113616cbe6e30b
+      size: 205
+  baselines:
+    cmd: uv run --frozen python scripts/run_baselines.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/run_baselines.py
+      hash: md5
+      md5: ed46b420fc3b3fe6e1951c9399df2c02
+      size: 1693
+    - path: src/subpopdm/baselines.py
+      hash: md5
+      md5: 97721e01f1e03ff20ccdc7966b8112d6
+      size: 5145
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/io.py
+      hash: md5
+      md5: 3ac47265e1e36f579d7e50397030eb29
+      size: 697
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    - path: src/subpopdm/paths.py
+      hash: md5
+      md5: d20c6fc6a9fb50432b6fa72c3d04b4a0
+      size: 807
+    params:
+      params.yaml:
+        baselines:
+          min_n_eff_train: 100
+          shift_eps: 0.01
+    outs:
+    - path: data/processed/predictions/baselines
+      hash: md5
+      md5: 9a450dc188eb233fcdd504656e2cc361.dir
+      size: 15362301
+      nfiles: 9
+  scores:
+    cmd: uv run --frozen python scripts/score.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/predictions
+      hash: md5
+      md5: 3cb7522d01aa563f27de2083dfaca635.dir
+      size: 55109359
+      nfiles: 34
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/score.py
+      hash: md5
+      md5: a2aa78e74ed7c1622409851f23f2e4e2
+      size: 5983
+    - path: src/subpopdm/cases.py
+      hash: md5
+      md5: 9b137db03ceae74f214440c8db55037f
+      size: 2314
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/metrics.py
+      hash: md5
+      md5: 72348fa3ef62ea792d0288cde34ed381
+      size: 4558
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    params:
+      params.yaml:
+        scores:
+          kl_eps: 0.0001
+    outs:
+    - path: data/processed/scores.parquet
+      hash: md5
+      md5: 79e283001851ec84c533b42dc77d6d51
+      size: 378767999
+    - path: results/scores/dvclive/metrics.json
+      hash: md5
+      md5: b22094d326f5beac6b5dbe9400fda673
+      size: 22094
+    - path: results/scores/summary.csv
+      hash: md5
+      md5: 57b6543062443a04619dc65bbfa7f961
+      size: 74455
+  features:
+    cmd: uv run --frozen python scripts/build_features.py
+    deps:
+    - path: data/processed/groups.parquet
+      hash: md5
+      md5: 53c6d20b1311af8514efc50b6822704e
+      size: 5182
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/build_features.py
+      hash: md5
+      md5: ffff2403d0247999e4448e50253f662b
+      size: 2072
+    - path: src/subpopdm/features.py
+      hash: md5
+      md5: 7b109cedb834b48ee12c19e9472f86a3
+      size: 1353
+    - path: src/subpopdm/io.py
+      hash: md5
+      md5: 3ac47265e1e36f579d7e50397030eb29
+      size: 697
+    - path: src/subpopdm/paths.py
+      hash: md5
+      md5: d20c6fc6a9fb50432b6fa72c3d04b4a0
+      size: 807
+    params:
+      params.yaml:
+        features:
+          model: nomic-ai/modernbert-embed-base
+          revision: d556a88e332558790b210f7bdbe87da2fa94a8d8
+          prefix: 'classification: '
+          batch_size: 64
+          device: mps
+    outs:
+    - path: data/processed/features
+      hash: md5
+      md5: 5e269dbe9f82c78128c1e7398205b3e8.dir
+      size: 38054429
+      nfiles: 3
+  rung2@text-A:
+    cmd: uv run --frozen python scripts/train_rung2.py --variant text 
+      --train-set A
+    deps:
+    - path: data/processed/features
+      hash: md5
+      md5: 5e269dbe9f82c78128c1e7398205b3e8.dir
+      size: 38054429
+      nfiles: 3
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/train_rung2.py
+      hash: md5
+      md5: 8a8f814bfe5b8daed1e7bf20aef5c020
+      size: 6582
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/features.py
+      hash: md5
+      md5: 7b109cedb834b48ee12c19e9472f86a3
+      size: 1353
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    - path: src/subpopdm/rung2.py
+      hash: md5
+      md5: bf51c9b4bb46b49676f4ca870c29961c
+      size: 6783
+    params:
+      params.yaml:
+        rung2:
+          seed: 20261128
+          device: mps
+          min_n_eff: 100
+          topline_eps: 0.01
+          dim: 256
+          hidden: 512
+          dropout: 0.1
+          lr: 0.001
+          weight_decay: 0.0001
+          batch_size: 512
+          eval_batch_size: 8192
+          max_epochs: 40
+          patience: 4
+    outs:
+    - path: data/models/rung2/text__A.pt
+      hash: md5
+      md5: 330363d9c5efa1644b0aac766a26cc93
+      size: 7091007
+    - path: data/processed/predictions/rung2/text__A.parquet
+      hash: md5
+      md5: d0f800dbfdc6da9bf02963dea38b1d03
+      size: 8595249
+    - path: results/rung2/text__A/metrics.json
+      hash: md5
+      md5: 927a9f3412c1a4b6ff7cc563ad3de826
+      size: 83
+    - path: results/rung2/text__A/plots/metrics
+      hash: md5
+      md5: 4ec6c2a22b66878746bfa41f41e5451f.dir
+      size: 361
+      nfiles: 3
+  rung2@text-B:
+    cmd: uv run --frozen python scripts/train_rung2.py --variant text 
+      --train-set B
+    deps:
+    - path: data/processed/features
+      hash: md5
+      md5: 5e269dbe9f82c78128c1e7398205b3e8.dir
+      size: 38054429
+      nfiles: 3
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/train_rung2.py
+      hash: md5
+      md5: 8a8f814bfe5b8daed1e7bf20aef5c020
+      size: 6582
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/features.py
+      hash: md5
+      md5: 7b109cedb834b48ee12c19e9472f86a3
+      size: 1353
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    - path: src/subpopdm/rung2.py
+      hash: md5
+      md5: bf51c9b4bb46b49676f4ca870c29961c
+      size: 6783
+    params:
+      params.yaml:
+        rung2:
+          seed: 20261128
+          device: mps
+          min_n_eff: 100
+          topline_eps: 0.01
+          dim: 256
+          hidden: 512
+          dropout: 0.1
+          lr: 0.001
+          weight_decay: 0.0001
+          batch_size: 512
+          eval_batch_size: 8192
+          max_epochs: 40
+          patience: 4
+    outs:
+    - path: data/models/rung2/text__B.pt
+      hash: md5
+      md5: 55b91c2e70d29a83fbbc3d538dd214f4
+      size: 7091007
+    - path: data/processed/predictions/rung2/text__B.parquet
+      hash: md5
+      md5: 48480ac6f23952d85def938a7e5d724e
+      size: 9599345
+    - path: results/rung2/text__B/metrics.json
+      hash: md5
+      md5: cfd68a1643501b5edfe1309804700afb
+      size: 84
+    - path: results/rung2/text__B/plots/metrics
+      hash: md5
+      md5: cdb598b5b4231d6499d5eec2594bd7b7.dir
+      size: 673
+      nfiles: 4
+  rung2@topline-A:
+    cmd: uv run --frozen python scripts/train_rung2.py --variant topline 
+      --train-set A
+    deps:
+    - path: data/processed/features
+      hash: md5
+      md5: 5e269dbe9f82c78128c1e7398205b3e8.dir
+      size: 38054429
+      nfiles: 3
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/train_rung2.py
+      hash: md5
+      md5: 8a8f814bfe5b8daed1e7bf20aef5c020
+      size: 6582
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/features.py
+      hash: md5
+      md5: 7b109cedb834b48ee12c19e9472f86a3
+      size: 1353
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    - path: src/subpopdm/rung2.py
+      hash: md5
+      md5: bf51c9b4bb46b49676f4ca870c29961c
+      size: 6783
+    params:
+      params.yaml:
+        rung2:
+          seed: 20261128
+          device: mps
+          min_n_eff: 100
+          topline_eps: 0.01
+          dim: 256
+          hidden: 512
+          dropout: 0.1
+          lr: 0.001
+          weight_decay: 0.0001
+          batch_size: 512
+          eval_batch_size: 8192
+          max_epochs: 40
+          patience: 4
+    outs:
+    - path: data/models/rung2/topline__A.pt
+      hash: md5
+      md5: 073042d0dfe6d16ecef20b6da586fd34
+      size: 7093685
+    - path: data/processed/predictions/rung2/topline__A.parquet
+      hash: md5
+      md5: f7844e0dfb5037f15b7edbd6fc4a154f
+      size: 9868089
+    - path: results/rung2/topline__A/metrics.json
+      hash: md5
+      md5: 8e9600554f6c72ea8e8b1e38a342b4e2
+      size: 85
+    - path: results/rung2/topline__A/plots/metrics
+      hash: md5
+      md5: c1284823ffeba050ed816db0b0c6466b.dir
+      size: 785
+      nfiles: 3
+  rung2@topline-B:
+    cmd: uv run --frozen python scripts/train_rung2.py --variant topline 
+      --train-set B
+    deps:
+    - path: data/processed/features
+      hash: md5
+      md5: 5e269dbe9f82c78128c1e7398205b3e8.dir
+      size: 38054429
+      nfiles: 3
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/train_rung2.py
+      hash: md5
+      md5: 8a8f814bfe5b8daed1e7bf20aef5c020
+      size: 6582
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/features.py
+      hash: md5
+      md5: 7b109cedb834b48ee12c19e9472f86a3
+      size: 1353
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    - path: src/subpopdm/rung2.py
+      hash: md5
+      md5: bf51c9b4bb46b49676f4ca870c29961c
+      size: 6783
+    params:
+      params.yaml:
+        rung2:
+          seed: 20261128
+          device: mps
+          min_n_eff: 100
+          topline_eps: 0.01
+          dim: 256
+          hidden: 512
+          dropout: 0.1
+          lr: 0.001
+          weight_decay: 0.0001
+          batch_size: 512
+          eval_batch_size: 8192
+          max_epochs: 40
+          patience: 4
+    outs:
+    - path: data/models/rung2/topline__B.pt
+      hash: md5
+      md5: c969933846d56e6d128294d11a2ad993
+      size: 7093685
+    - path: data/processed/predictions/rung2/topline__B.parquet
+      hash: md5
+      md5: 6c2018355390e954bccc803901320cdf
+      size: 9878671
+    - path: results/rung2/topline__B/metrics.json
+      hash: md5
+      md5: f759b8cc5d9fc525beb04d2be997db84
+      size: 87
+    - path: results/rung2/topline__B/plots/metrics
+      hash: md5
+      md5: c9ed35202cf30e271a936bd61fa0b891.dir
+      size: 1533
+      nfiles: 4
+  decisionformer:
+    cmd: uv run --frozen python scripts/export_decisionformer.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: scripts/export_decisionformer.py
+      hash: md5
+      md5: e61ddbfc66032aeb300aa0f65a54812c
+      size: 5412
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/features.py
+      hash: md5
+      md5: 7b109cedb834b48ee12c19e9472f86a3
+      size: 1353
+    params:
+      params.yaml:
+        rung2.min_n_eff: 100
+    outs:
+    - path: data/processed/decisionformer/protocol_a
+      hash: md5
+      md5: 7ebe8a7da19a3079ec1a435005180c82.dir
+      size: 3086088
+      nfiles: 4
+  rung3_run@small:
+    cmd: uv run --frozen python scripts/fetch_rung3.py --run small
+    deps:
+    - path: scripts/fetch_rung3.py
+      hash: md5
+      md5: ba2be9e98e7ee25872d809c37238bbdd
+      size: 2076
+    outs:
+    - path: data/interim/rung3/small
+      hash: md5
+      md5: 4c4fdd055030c51d35ea1ab6585afd74.dir
+      size: 2319147
+      nfiles: 6
+    - path: data/models/rung3/small
+      hash: md5
+      md5: 5edc77b253e76dddda6b2db880f0e941.dir
+      size: 74507023
+      nfiles: 9
+  rung3_run@medium:
+    cmd: uv run --frozen python scripts/fetch_rung3.py --run medium
+    deps:
+    - path: scripts/fetch_rung3.py
+      hash: md5
+      md5: ba2be9e98e7ee25872d809c37238bbdd
+      size: 2076
+    outs:
+    - path: data/interim/rung3/medium
+      hash: md5
+      md5: 6bc52c48fbc56759b25e49ce28f1650a.dir
+      size: 2324730
+      nfiles: 6
+    - path: data/models/rung3/medium
+      hash: md5
+      md5: ad14885885de7259917f5663e45a3afd.dir
+      size: 178697604
+      nfiles: 9
+  rung3_run@large:
+    cmd: uv run --frozen python scripts/fetch_rung3.py --run large
+    deps:
+    - path: scripts/fetch_rung3.py
+      hash: md5
+      md5: ba2be9e98e7ee25872d809c37238bbdd
+      size: 2076
+    outs:
+    - path: data/interim/rung3/large
+      hash: md5
+      md5: dbf2c06572fef1f6c2e61a23ad31d79d.dir
+      size: 2317431
+      nfiles: 6
+    - path: data/models/rung3/large
+      hash: md5
+      md5: 3bb0539da1be27a83c094ac6f39e5042.dir
+      size: 524335607
+      nfiles: 9
+  rung3_predictions@small:
+    cmd: uv run --frozen python scripts/rung3_predictions.py --run small
+    deps:
+    - path: data/interim/rung3/small
+      hash: md5
+      md5: 4c4fdd055030c51d35ea1ab6585afd74.dir
+      size: 2319147
+      nfiles: 6
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/rung3_predictions.py
+      hash: md5
+      md5: 30b96c8ca61b97b6d683846b002e4498
+      size: 2792
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: data/processed/predictions/rung3/small__A.parquet
+      hash: md5
+      md5: 927d7d13ee0432f26b827d9e88679b5d
+      size: 188828
+  rung3_predictions@medium:
+    cmd: uv run --frozen python scripts/rung3_predictions.py --run medium
+    deps:
+    - path: data/interim/rung3/medium
+      hash: md5
+      md5: 6bc52c48fbc56759b25e49ce28f1650a.dir
+      size: 2324730
+      nfiles: 6
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/rung3_predictions.py
+      hash: md5
+      md5: 30b96c8ca61b97b6d683846b002e4498
+      size: 2792
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: data/processed/predictions/rung3/medium__A.parquet
+      hash: md5
+      md5: d6d5969adf86249e77d397dcdee991fd
+      size: 189862
+  rung3_predictions@large:
+    cmd: uv run --frozen python scripts/rung3_predictions.py --run large
+    deps:
+    - path: data/interim/rung3/large
+      hash: md5
+      md5: dbf2c06572fef1f6c2e61a23ad31d79d.dir
+      size: 2317431
+      nfiles: 6
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/rung3_predictions.py
+      hash: md5
+      md5: 30b96c8ca61b97b6d683846b002e4498
+      size: 2792
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: data/processed/predictions/rung3/large__A.parquet
+      hash: md5
+      md5: daad5530233204e1461788c558f61b6e
+      size: 192507
+  decisionformer_topline:
+    cmd: uv run --frozen python scripts/export_decisionformer.py --topline
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: scripts/export_decisionformer.py
+      hash: md5
+      md5: e61ddbfc66032aeb300aa0f65a54812c
+      size: 5412
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/features.py
+      hash: md5
+      md5: 7b109cedb834b48ee12c19e9472f86a3
+      size: 1353
+    params:
+      params.yaml:
+        rung2.min_n_eff: 100
+    outs:
+    - path: data/processed/decisionformer/protocol_a_topline
+      hash: md5
+      md5: f9d855b661fb00061f5cfaf32542633c.dir
+      size: 3232892
+      nfiles: 4
+  zeroshot_openrouter@logprobs:
+    cmd: uv run --frozen python scripts/zeroshot_openrouter.py --method logprobs
+    deps:
+    - path: scripts/zeroshot_openrouter.py
+      hash: md5
+      md5: e1d172407c8a7299eacec07cc794448d
+      size: 10741
+    outs:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__logprobs.jsonl
+      hash: md5
+      md5: 2a08f724df24c2226a45b430de6c39cf
+      size: 6208280
+  zeroshot_openrouter@verbalized:
+    cmd: uv run --frozen python scripts/zeroshot_openrouter.py --method 
+      verbalized
+    deps:
+    - path: scripts/zeroshot_openrouter.py
+      hash: md5
+      md5: e1d172407c8a7299eacec07cc794448d
+      size: 10741
+    outs:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__verbalized.jsonl
+      hash: md5
+      md5: 9729630ac52b324d32cae84e73d0ae2d
+      size: 2109068
+  zeroshot_predictions@logprobs:
+    cmd: uv run --frozen python scripts/zeroshot_predictions.py --source 
+      data/interim/zeroshot/qwen__qwen3.8-27b__logprobs.jsonl --model 
+      qwen27b_zeroshot_logprobs
+    deps:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__logprobs.jsonl
+      hash: md5
+      md5: 2a08f724df24c2226a45b430de6c39cf
+      size: 6208280
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/zeroshot_predictions.py
+      hash: md5
+      md5: 42ad0df5467ab136c676acb2e3fa59b2
+      size: 3064
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: 
+        data/processed/predictions/zeroshot/qwen27b_zeroshot_logprobs__none.parquet
+      hash: md5
+      md5: f91751aed7edc4e52ca661a67b919949
+      size: 87692
+  zeroshot_predictions@verbalized:
+    cmd: uv run --frozen python scripts/zeroshot_predictions.py --source 
+      data/interim/zeroshot/qwen__qwen3.8-27b__verbalized.jsonl --model 
+      qwen27b_zeroshot_verbalized
+    deps:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__verbalized.jsonl
+      hash: md5
+      md5: 9729630ac52b324d32cae84e73d0ae2d
+      size: 2109068
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/zeroshot_predictions.py
+      hash: md5
+      md5: 42ad0df5467ab136c676acb2e3fa59b2
+      size: 3064
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: 
+        data/processed/predictions/zeroshot/qwen27b_zeroshot_verbalized__none.parquet
+      hash: md5
+      md5: 689d9b90bb935ea65453522efd268560
+      size: 14400
+  zeroshot_d3@d3edge:
+    cmd: uv run --frozen python scripts/fetch_d3_zeroshot.py --run d3edge
+    deps:
+    - path: scripts/fetch_d3_zeroshot.py
+      hash: md5
+      md5: 95eb8316660d2686b7497b7912dfb814
+      size: 1250
+    outs:
+    - path: data/interim/zeroshot/d3edge__zeroshot.jsonl
+      hash: md5
+      md5: 91e0ead7f1e78437e2378cfbc39753b4
+      size: 2314080
+  zeroshot_d3@d3:
+    cmd: uv run --frozen python scripts/fetch_d3_zeroshot.py --run d3
+    deps:
+    - path: scripts/fetch_d3_zeroshot.py
+      hash: md5
+      md5: 95eb8316660d2686b7497b7912dfb814
+      size: 1250
+    outs:
+    - path: data/interim/zeroshot/d3__zeroshot.jsonl
+      hash: md5
+      md5: b14bdbc9946283f1546b4a851159f1a5
+      size: 2281088
+  zeroshot_d3_predictions@d3edge:
+    cmd: uv run --frozen python scripts/zeroshot_predictions.py --source 
+      data/interim/zeroshot/d3edge__zeroshot.jsonl --model d3edge_zeroshot
+    deps:
+    - path: data/interim/zeroshot/d3edge__zeroshot.jsonl
+      hash: md5
+      md5: 91e0ead7f1e78437e2378cfbc39753b4
+      size: 2314080
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/zeroshot_predictions.py
+      hash: md5
+      md5: 42ad0df5467ab136c676acb2e3fa59b2
+      size: 3064
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: data/processed/predictions/zeroshot/d3edge_zeroshot__none.parquet
+      hash: md5
+      md5: 3c4a47aaf35fa588eee2ed96fda21fd2
+      size: 192946
+  zeroshot_d3_predictions@d3:
+    cmd: uv run --frozen python scripts/zeroshot_predictions.py --source 
+      data/interim/zeroshot/d3__zeroshot.jsonl --model d3_zeroshot
+    deps:
+    - path: data/interim/zeroshot/d3__zeroshot.jsonl
+      hash: md5
+      md5: b14bdbc9946283f1546b4a851159f1a5
+      size: 2281088
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/zeroshot_predictions.py
+      hash: md5
+      md5: 42ad0df5467ab136c676acb2e3fa59b2
+      size: 3064
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: data/processed/predictions/zeroshot/d3_zeroshot__none.parquet
+      hash: md5
+      md5: 621c2062b63d297820b1a3dc2c767b3b
+      size: 194629
+  rung3_run@edge:
+    cmd: uv run --frozen python scripts/fetch_rung3.py --run edge
+    deps:
+    - path: scripts/fetch_rung3.py
+      hash: md5
+      md5: dc9d4e9129b974f9c1f0a53e3c0b0d8a
+      size: 2209
+    outs:
+    - path: data/interim/rung3/edge
+      hash: md5
+      md5: 50750eecfc83294ec6b6730a47194f54.dir
+      size: 2313266
+      nfiles: 6
+    - path: data/models/rung3/edge
+      hash: md5
+      md5: 2be988cce351ba1a14aca66c6bdfb155.dir
+      size: 52041206
+      nfiles: 9
+  rung3_predictions@edge:
+    cmd: uv run --frozen python scripts/rung3_predictions.py --run edge
+    deps:
+    - path: data/interim/rung3/edge
+      hash: md5
+      md5: 50750eecfc83294ec6b6730a47194f54.dir
+      size: 2313266
+      nfiles: 6
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/rung3_predictions.py
+      hash: md5
+      md5: 30b96c8ca61b97b6d683846b002e4498
+      size: 2792
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: data/processed/predictions/rung3/edge__A.parquet
+      hash: md5
+      md5: 1028d92e221613156e09290d5e0714f4
+      size: 187767
+  rung3_run@d3:
+    cmd: uv run --frozen python scripts/fetch_rung3.py --run d3
+    deps:
+    - path: scripts/fetch_rung3.py
+      hash: md5
+      md5: c320ce71760e5e2abdffb276849e79fa
+      size: 2494
+    outs:
+    - path: data/interim/rung3/d3
+      hash: md5
+      md5: d91ca9836662b5b91cb09977981f9899.dir
+      size: 2298711
+      nfiles: 6
+    - path: data/models/rung3/d3
+      hash: md5
+      md5: 67b43d8af5dbd2453f88705291379d3d.dir
+      size: 524334542
+      nfiles: 9
+  rung3_run@medium_topline:
+    cmd: uv run --frozen python scripts/fetch_rung3.py --run medium_topline
+    deps:
+    - path: scripts/fetch_rung3.py
+      hash: md5
+      md5: c320ce71760e5e2abdffb276849e79fa
+      size: 2494
+    outs:
+    - path: data/interim/rung3/medium_topline
+      hash: md5
+      md5: 1f5c2718a2afeb70b1a7b66e93b4cdd6.dir
+      size: 2327989
+      nfiles: 6
+    - path: data/models/rung3/medium_topline
+      hash: md5
+      md5: 54916afd006d1467627b44f55d625c95.dir
+      size: 178697605
+      nfiles: 9
+  rung3_predictions@d3:
+    cmd: uv run --frozen python scripts/rung3_predictions.py --run d3
+    deps:
+    - path: data/interim/rung3/d3
+      hash: md5
+      md5: d91ca9836662b5b91cb09977981f9899.dir
+      size: 2298711
+      nfiles: 6
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/rung3_predictions.py
+      hash: md5
+      md5: 30b96c8ca61b97b6d683846b002e4498
+      size: 2792
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: data/processed/predictions/rung3/d3__A.parquet
+      hash: md5
+      md5: 6b739bd60ea7111e211797152ce1ecdd
+      size: 191264
+  rung3_predictions@medium_topline:
+    cmd: uv run --frozen python scripts/rung3_predictions.py --run 
+      medium_topline
+    deps:
+    - path: data/interim/rung3/medium_topline
+      hash: md5
+      md5: 1f5c2718a2afeb70b1a7b66e93b4cdd6.dir
+      size: 2327989
+      nfiles: 6
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/rung3_predictions.py
+      hash: md5
+      md5: 30b96c8ca61b97b6d683846b002e4498
+      size: 2792
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: data/processed/predictions/rung3/medium_topline__A.parquet
+      hash: md5
+      md5: 35cfc8499e2bafa58c2c007cf568545f
+      size: 190364
+  group_decomposition:
+    cmd: uv run --frozen python scripts/group_decomposition.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/predictions
+      hash: md5
+      md5: 3cb7522d01aa563f27de2083dfaca635.dir
+      size: 55109359
+      nfiles: 34
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/group_decomposition.py
+      hash: md5
+      md5: 47845ef92d12e5b8a55d764abbc4c0ef
+      size: 9156
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: results/scores/group_decomposition.csv
+      hash: md5
+      md5: 8f5c8c0d03436594f465d79c3e8261eb
+      size: 11682
+  matrix_completion:
+    cmd: uv run --frozen python scripts/matrix_completion.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: gss_transfer_split.yaml
+      hash: md5
+      md5: 4200a01033a213e90c19d764e3223807
+      size: 4491
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/matrix_completion.py
+      hash: md5
+      md5: 1e306bd5ecf24570ea4ed5f6ebfa25a1
+      size: 5696
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/transfer.py
+      hash: md5
+      md5: 6a2b1259c90c6222c2b8c8bd73905377
+      size: 6189
+    outs:
+    - path: data/processed/predictions/matcomp
+      hash: md5
+      md5: 15c6a6ef558ed6a9d6e0a990b2972183.dir
+      size: 144422
+      nfiles: 6
+  transfer_report:
+    cmd: uv run --frozen python scripts/transfer_report.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/predictions
+      hash: md5
+      md5: 3cb7522d01aa563f27de2083dfaca635.dir
+      size: 55109359
+      nfiles: 34
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: gss_transfer_split.yaml
+      hash: md5
+      md5: 4200a01033a213e90c19d764e3223807
+      size: 4491
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/group_decomposition.py
+      hash: md5
+      md5: 47845ef92d12e5b8a55d764abbc4c0ef
+      size: 9156
+    - path: scripts/score.py
+      hash: md5
+      md5: a2aa78e74ed7c1622409851f23f2e4e2
+      size: 5983
+    - path: scripts/transfer_report.py
+      hash: md5
+      md5: dbc85c405eb70d85abb180f75492657e
+      size: 2885
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    - path: src/subpopdm/metrics.py
+      hash: md5
+      md5: 72348fa3ef62ea792d0288cde34ed381
+      size: 4558
+    - path: src/subpopdm/options.py
+      hash: md5
+      md5: 100503cd52bd6807e591827f835509d7
+      size: 3177
+    params:
+      params.yaml:
+        scores:
+          kl_eps: 0.0001
+    outs:
+    - path: results/scores/transfer_target.csv
+      hash: md5
+      md5: e57dddfe840181ac331ce3a95a0d6a66
+      size: 23656
+  group_difference_breakdown:
+    cmd: uv run --frozen python scripts/group_difference_breakdown.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/predictions
+      hash: md5
+      md5: 3cb7522d01aa563f27de2083dfaca635.dir
+      size: 55109359
+      nfiles: 34
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: gss_topics.yaml
+      hash: md5
+      md5: a2918d34bec46af7d44a31d028cc2ac4
+      size: 3174
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/group_decomposition.py
+      hash: md5
+      md5: 47845ef92d12e5b8a55d764abbc4c0ef
+      size: 9156
+    - path: scripts/group_difference_breakdown.py
+      hash: md5
+      md5: 74a8d250e5b7d4669beb891c2b0c8f51
+      size: 3981
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: results/scores/group_difference_breakdown.csv
+      hash: md5
+      md5: b8c9506d0a07f221b8594151c7ff7eee
+      size: 800709
+  zeroshot_transfer@0:
+    cmd: uv run --frozen python scripts/zeroshot_transfer.py --k 0
+    deps:
+    - path: gss_transfer_split.yaml
+      hash: md5
+      md5: 4200a01033a213e90c19d764e3223807
+      size: 4491
+    - path: scripts/zeroshot_transfer.py
+      hash: md5
+      md5: 7f6a372331fc550a478f33970a00d1c5
+      size: 7826
+    outs:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k0.jsonl
+      hash: md5
+      md5: dfb4d8f26d020b2eb9a9f0bb3447c198
+      size: 516737
+  zeroshot_transfer@1:
+    cmd: uv run --frozen python scripts/zeroshot_transfer.py --k 1
+    deps:
+    - path: gss_transfer_split.yaml
+      hash: md5
+      md5: 4200a01033a213e90c19d764e3223807
+      size: 4491
+    - path: scripts/zeroshot_transfer.py
+      hash: md5
+      md5: 7f6a372331fc550a478f33970a00d1c5
+      size: 7826
+    outs:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k1.jsonl
+      hash: md5
+      md5: 321337d13ae257d7f966d5010e07580d
+      size: 524793
+  zeroshot_transfer@3:
+    cmd: uv run --frozen python scripts/zeroshot_transfer.py --k 3
+    deps:
+    - path: gss_transfer_split.yaml
+      hash: md5
+      md5: 4200a01033a213e90c19d764e3223807
+      size: 4491
+    - path: scripts/zeroshot_transfer.py
+      hash: md5
+      md5: 7f6a372331fc550a478f33970a00d1c5
+      size: 7826
+    outs:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k3.jsonl
+      hash: md5
+      md5: 418a8689d94ab0c0d0014ae6ada74cfe
+      size: 539810
+  zeroshot_transfer@8:
+    cmd: uv run --frozen python scripts/zeroshot_transfer.py --k 8
+    deps:
+    - path: gss_transfer_split.yaml
+      hash: md5
+      md5: 4200a01033a213e90c19d764e3223807
+      size: 4491
+    - path: scripts/zeroshot_transfer.py
+      hash: md5
+      md5: 7f6a372331fc550a478f33970a00d1c5
+      size: 7826
+    outs:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k8.jsonl
+      hash: md5
+      md5: c0e7f157699d985382f246bcab67e219
+      size: 574636
+  zeroshot_transfer_predictions@0:
+    cmd: uv run --frozen python scripts/zeroshot_predictions.py --source 
+      data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k0.jsonl --model 
+      qwen27b_transfer_k0
+    deps:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k0.jsonl
+      hash: md5
+      md5: dfb4d8f26d020b2eb9a9f0bb3447c198
+      size: 516737
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/zeroshot_predictions.py
+      hash: md5
+      md5: 42ad0df5467ab136c676acb2e3fa59b2
+      size: 3064
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: 
+        data/processed/predictions/zeroshot/qwen27b_transfer_k0__none.parquet
+      hash: md5
+      md5: 04ec065eb5838269d74bec089ac25706
+      size: 7669
+  zeroshot_transfer_predictions@1:
+    cmd: uv run --frozen python scripts/zeroshot_predictions.py --source 
+      data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k1.jsonl --model 
+      qwen27b_transfer_k1
+    deps:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k1.jsonl
+      hash: md5
+      md5: 321337d13ae257d7f966d5010e07580d
+      size: 524793
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/zeroshot_predictions.py
+      hash: md5
+      md5: 42ad0df5467ab136c676acb2e3fa59b2
+      size: 3064
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: 
+        data/processed/predictions/zeroshot/qwen27b_transfer_k1__none.parquet
+      hash: md5
+      md5: c52629a9479a89e1d4cb76b91259c2e8
+      size: 7956
+  zeroshot_transfer_predictions@3:
+    cmd: uv run --frozen python scripts/zeroshot_predictions.py --source 
+      data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k3.jsonl --model 
+      qwen27b_transfer_k3
+    deps:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k3.jsonl
+      hash: md5
+      md5: 418a8689d94ab0c0d0014ae6ada74cfe
+      size: 539810
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/zeroshot_predictions.py
+      hash: md5
+      md5: 42ad0df5467ab136c676acb2e3fa59b2
+      size: 3064
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: 
+        data/processed/predictions/zeroshot/qwen27b_transfer_k3__none.parquet
+      hash: md5
+      md5: 391356f988dd1b05918bbb8f4d6569b3
+      size: 7911
+  zeroshot_transfer_predictions@8:
+    cmd: uv run --frozen python scripts/zeroshot_predictions.py --source 
+      data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k8.jsonl --model 
+      qwen27b_transfer_k8
+    deps:
+    - path: data/interim/zeroshot/qwen__qwen3.8-27b__transfer_k8.jsonl
+      hash: md5
+      md5: c0e7f157699d985382f246bcab67e219
+      size: 574636
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/zeroshot_predictions.py
+      hash: md5
+      md5: 42ad0df5467ab136c676acb2e3fa59b2
+      size: 3064
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: 
+        data/processed/predictions/zeroshot/qwen27b_transfer_k8__none.parquet
+      hash: md5
+      md5: 0912cc64c92391c8321e29c24c6f4ea8
+      size: 7467

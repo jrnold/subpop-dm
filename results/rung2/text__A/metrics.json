@@ -1,0 +1,6 @@
+{
+    "best_val_kl": 0.1794,
+    "best_epoch": 0,
+    "epochs": 5,
+    "step": 5
+}

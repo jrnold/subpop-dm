@@ -1,0 +1,14 @@
+case,items,usable_groups,usable_cells,stored_cells
+A: SubPOP-Eval (test),132,16,1910,2772
+A: SubPOP-Train,2934,20,54891,64548
+B: new questions and new groups (test),521,40,14209,26464
+B: new survey (test),132,32,3212,6336
+B: new wave (val),346,23,7617,8644
+"B: new wave, novel items (test)",504,23,10674,12132
+"B: new wave, repeated items (test)",244,23,5021,5752
+"B: same wave, intersections (test)",4098,28,62737,153494
+"B: same wave, new groups (test)",4098,13,49066,53105
+"B: same wave, new groups (val)",4098,14,47274,73747
+"B: same wave, new questions (test)",521,24,10887,13017
+"B: same wave, new questions (val)",565,24,11828,14080
+B: train,4098,24,85691,101861

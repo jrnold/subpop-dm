@@ -1,0 +1,4 @@
+variant: text
+train_set: A
+train_cells: 48255
+val_cells_new_questions: 6636

@@ -1,0 +1,5 @@
+variant: topline
+train_set: B
+train_cells: 81600
+val_cells_new_questions: 11272
+val_cells_new_groups: 47274

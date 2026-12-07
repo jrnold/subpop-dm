@@ -1,0 +1,6 @@
+attribute,n_levels,n_heldout,heldout_levels,single_level_determined,sum_determined
+CREGION,4,2,CREGION=Midwest; CREGION=West,False,True
+EDUCATION,6,2,"EDUCATION=Some college, no degree; EDUCATION=Associate's degree",False,True
+POLIDEOLOGY,5,2,POLIDEOLOGY=Very conservative; POLIDEOLOGY=Very liberal,False,True
+POLPARTY,4,2,POLPARTY=Independent; POLPARTY=Something else,False,True
+RELIG,12,6,RELIG=Mormon; RELIG=Orthodox; RELIG=Buddhist; RELIG=Agnostic; RELIG=Other; RELIG=Nothing in particular,False,True

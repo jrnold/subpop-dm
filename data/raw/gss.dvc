@@ -1,0 +1,6 @@
+outs:
+- md5: 86d876e0dd714a3e34d7d30029149271.dir
+  size: 6138410
+  nfiles: 1
+  hash: md5
+  path: gss
