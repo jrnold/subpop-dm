@@ -1,5 +1,11 @@
 # subpop
 
+Results: aggregate scores are in [`results/`](results/).
+
+![Code: MIT](https://img.shields.io/badge/code-MIT-blue)
+
+**Status: finished.** Analysis complete; results fixed, not maintained.
+
 > **Public copy.** This repo holds code, configs, notes and aggregate results only. The Pew ATP
 > microdata, cell shares and per-cell predictions are not included and can't be published (see
 > `docs/notes/pew-license.md`). Download the Pew waves yourself (see `data/README.md`) and run
@@ -131,3 +137,9 @@ Gotchas:
 - W137 and W147 have only subsample weights, so all their items are dropped.
 - DuckDB returns list columns with nulls as NumPy masked arrays, and `np.asarray` silently drops the mask. Use `cells._array`.
 - Read GSS with `user_missing=True`, or "don't know" and "refused" become NaN along with "not asked".
+
+## License
+
+Code: MIT (`LICENSE`). The aggregate results are derived from Pew ATP data and are published
+under the project's rule for Pew data in `docs/notes/pew-license.md`; the microdata itself is not
+included.

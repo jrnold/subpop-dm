@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: If you use this software or its results, please cite it as below.
+title: "subpop"
+type: software
+authors:
+  - family-names: Arnold
+    given-names: Jeffrey B.
+repository-code: https://github.com/jrnold/subpop-dm
+license: MIT
+keywords:
+  - SubPOP
+  - survey responses
+  - decision models
+  - subpopulations
+abstract: >-
+  A partial, cheap replication of SubPOP. Instead of fine-tuning an LLM, the plan is to train a
+  decision model with a head that predicts response shares per subpopulation. The repo holds
+  code, configs, notes and aggregate results; the Pew ATP microdata is not included.
+references:
+  - type: article
+    title: "Language Model Fine-Tuning on Scaled Survey Data for Predicting Distributions of Public Opinions"
+    authors:
+      - family-names: Suh
+        given-names: Joseph
+      - family-names: Jahanparast
+        given-names: Erfan
+      - family-names: Moon
+        given-names: Suhong
+      - family-names: Kang
+        given-names: Minwoo
+      - family-names: Chang
+        given-names: Serina
+    year: 2025
+    url: https://arxiv.org/abs/2502.16761
+    notes: arXiv 2502.16761 (introduces the SubPOP dataset)
