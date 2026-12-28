@@ -55,6 +55,9 @@ uv run pytest
 | `zeroshot_transfer_predictions@k*` | `scripts/zeroshot_predictions.py` | `data/processed/predictions/zeroshot/qwen27b_transfer_k*__none.parquet` |
 | `transfer_report` | `scripts/transfer_report.py` | `results/scores/transfer_target.csv`: every model on the target items, paired |
 | `group_difference_breakdown` | `scripts/group_difference_breakdown.py` | `results/scores/group_difference_breakdown.csv`: group-difference index by topic, domain and grouping variable (JRN-601) |
+| `group_decomposition_ce` | `scripts/group_decomposition_ce.py` | `results/scores/group_decomposition_ce.csv`: the same split of the GSS error under cross-entropy (KL), overall and by grouping variable |
+| `topline_swap` | `scripts/topline_swap.py` | `results/scores/topline_swap.csv`: KL with each model's gaps between groups placed on the observed topline, and paired differences between models |
+| `training_curves` | `scripts/training_curves.py` | `results/scores/dev_curves.csv`: held-out Pew cross-entropy during each fine-tune |
 
 Rung 3 trains remotely (Kaggle, Colab), so `rung3_run` is
 frozen: it copies a finished run from `~/data/subpop/` once, and `dvc repro` then skips it. To
