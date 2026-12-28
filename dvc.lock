@@ -1907,3 +1907,161 @@ stages:
       hash: md5
       md5: 0912cc64c92391c8321e29c24c6f4ea8
       size: 7467
+  training_curves:
+    cmd: uv run --frozen python scripts/training_curves.py
+    deps:
+    - path: data/interim/rung3/d3
+      hash: md5
+      md5: d91ca9836662b5b91cb09977981f9899.dir
+      size: 2298711
+      nfiles: 6
+    - path: data/interim/rung3/edge
+      hash: md5
+      md5: 50750eecfc83294ec6b6730a47194f54.dir
+      size: 2313266
+      nfiles: 6
+    - path: data/interim/rung3/large
+      hash: md5
+      md5: dbf2c06572fef1f6c2e61a23ad31d79d.dir
+      size: 2317431
+      nfiles: 6
+    - path: data/interim/rung3/medium
+      hash: md5
+      md5: 6bc52c48fbc56759b25e49ce28f1650a.dir
+      size: 2324730
+      nfiles: 6
+    - path: data/interim/rung3/medium_topline
+      hash: md5
+      md5: 1f5c2718a2afeb70b1a7b66e93b4cdd6.dir
+      size: 2327989
+      nfiles: 6
+    - path: data/interim/rung3/small
+      hash: md5
+      md5: 4c4fdd055030c51d35ea1ab6585afd74.dir
+      size: 2319147
+      nfiles: 6
+    - path: data/processed/decisionformer/protocol_a_topline
+      hash: md5
+      md5: f9d855b661fb00061f5cfaf32542633c.dir
+      size: 3232892
+      nfiles: 4
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/training_curves.py
+      hash: md5
+      md5: 1e48cde93a8230d20d44c20265248570
+      size: 3725
+    params:
+      params.yaml:
+        scores.kl_eps: 0.0001
+    outs:
+    - path: results/scores/dev_curves.csv
+      hash: md5
+      md5: c2142b2fff7a7e177329da27f99c93b0
+      size: 2056
+  group_decomposition_ce:
+    cmd: uv run --frozen python scripts/group_decomposition_ce.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/predictions
+      hash: md5
+      md5: b1dc6fcc1875ad7425dd0eb1d4b38612.dir
+      size: 54933934
+      nfiles: 24
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: gss_topics.yaml
+      hash: md5
+      md5: a2918d34bec46af7d44a31d028cc2ac4
+      size: 3174
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/group_decomposition.py
+      hash: md5
+      md5: 47845ef92d12e5b8a55d764abbc4c0ef
+      size: 9156
+    - path: scripts/group_decomposition_ce.py
+      hash: md5
+      md5: 0c459750763a02f9b6fad9a11509da85
+      size: 6814
+    - path: scripts/group_difference_breakdown.py
+      hash: md5
+      md5: 74a8d250e5b7d4669beb891c2b0c8f51
+      size: 3981
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    params:
+      params.yaml:
+        scores.kl_eps: 0.0001
+    outs:
+    - path: results/scores/group_decomposition_ce.csv
+      hash: md5
+      md5: 03a35dd240c0a2c29b9e188653abfd82
+      size: 32272
+  topline_swap:
+    cmd: uv run --frozen python scripts/topline_swap.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/predictions
+      hash: md5
+      md5: b1dc6fcc1875ad7425dd0eb1d4b38612.dir
+      size: 54933934
+      nfiles: 24
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/group_decomposition.py
+      hash: md5
+      md5: 47845ef92d12e5b8a55d764abbc4c0ef
+      size: 9156
+    - path: scripts/topline_swap.py
+      hash: md5
+      md5: 5358e6ab8db1908ad3e57cbde435835c
+      size: 5286
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    params:
+      params.yaml:
+        scores.kl_eps: 0.0001
+    outs:
+    - path: results/scores/topline_swap.csv
+      hash: md5
+      md5: d3bdf9874cbc7d0b55107884cd9ac5ac
+      size: 3859

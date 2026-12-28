@@ -409,3 +409,62 @@ stages:
     outs:
     - results/scores/group_difference_breakdown.csv:
         cache: false
+
+  # The cross-entropy (KL) version of group_decomposition, overall and by grouping variable.
+  group_decomposition_ce:
+    cmd: uv run --frozen python scripts/group_decomposition_ce.py
+    params:
+    - scores.kl_eps
+    deps:
+    - data/processed/predictions
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - gss_topics.yaml
+    - requirements.lock
+    - scripts/group_decomposition.py
+    - scripts/group_decomposition_ce.py
+    - scripts/group_difference_breakdown.py
+    - src/subpopdm/cells.py
+    outs:
+    - results/scores/group_decomposition_ce.csv:
+        cache: false
+
+  # Each model's gaps between groups on the observed topline, against copying the topline.
+  topline_swap:
+    cmd: uv run --frozen python scripts/topline_swap.py
+    params:
+    - scores.kl_eps
+    deps:
+    - data/processed/predictions
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/group_decomposition.py
+    - scripts/topline_swap.py
+    - src/subpopdm/cells.py
+    outs:
+    - results/scores/topline_swap.csv:
+        cache: false
+
+  # Held-out Pew cross-entropy during each rung 3 fine-tune, with reference scores.
+  training_curves:
+    cmd: uv run --frozen python scripts/training_curves.py
+    params:
+    - scores.kl_eps
+    deps:
+    - data/interim/rung3/small
+    - data/interim/rung3/medium
+    - data/interim/rung3/large
+    - data/interim/rung3/edge
+    - data/interim/rung3/d3
+    - data/interim/rung3/medium_topline
+    - data/processed/decisionformer/protocol_a_topline
+    - requirements.lock
+    - scripts/training_curves.py
+    outs:
+    - results/scores/dev_curves.csv:
+        cache: false
