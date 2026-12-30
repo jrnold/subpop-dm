@@ -10,6 +10,7 @@ d3_zeroshot,,kl,0.145846,0.128144,0.165388,132,1906
 d3edge_zeroshot,,kl,0.463251,0.399866,0.528112,132,1906
 qwen27b_zeroshot_logprobs,,kl,0.263323,0.225082,0.305517,132,1906
 qwen27b_zeroshot_verbalized,,kl,0.11092,0.089481,0.135651,132,1906
+uniform,,kl,0.245185,0.210863,0.28402,132,1906
 topline,,kl_swap,0.022424,0.019384,0.02591,132,1906
 rung3_qwen4b_topline,,kl_swap,0.012089,0.010505,0.013952,132,1906
 rung3_d3,,kl_swap,0.010783,0.00946,0.012272,132,1906
@@ -21,6 +22,7 @@ d3_zeroshot,,kl_swap,0.053967,0.046291,0.061931,132,1906
 d3edge_zeroshot,,kl_swap,0.07831,0.06764,0.090507,132,1906
 qwen27b_zeroshot_logprobs,,kl_swap,0.070518,0.061566,0.080666,132,1906
 qwen27b_zeroshot_verbalized,,kl_swap,0.03081,0.025945,0.037135,132,1906
+uniform,,kl_swap,0.022424,0.019384,0.02591,132,1906
 rung3_qwen4b_topline,topline,kl_swap_diff,-0.010335,-0.013768,-0.007155,132,1906
 rung3_d3,topline,kl_swap_diff,-0.01164,-0.014939,-0.008494,132,1906
 rung3_qwen27b,topline,kl_swap_diff,-0.012096,-0.015419,-0.008974,132,1906
@@ -31,6 +33,7 @@ d3_zeroshot,topline,kl_swap_diff,0.031544,0.024481,0.039115,132,1906
 d3edge_zeroshot,topline,kl_swap_diff,0.055886,0.046005,0.066864,132,1906
 qwen27b_zeroshot_logprobs,topline,kl_swap_diff,0.048094,0.039914,0.057298,132,1906
 qwen27b_zeroshot_verbalized,topline,kl_swap_diff,0.008386,0.003694,0.014247,132,1906
+uniform,topline,kl_swap_diff,-0.0,-0.0,0.0,132,1906
 rung3_d3,d3_zeroshot,kl_diff,-0.060055,-0.075938,-0.043962,132,1906
 rung3_d3,d3_zeroshot,kl_swap_diff,-0.043184,-0.050849,-0.036184,132,1906
 rung3_d3edge,d3edge_zeroshot,kl_diff,-0.2755,-0.337477,-0.214565,132,1906
@@ -47,6 +50,12 @@ d3_zeroshot,qwen27b_zeroshot_logprobs,kl_diff,-0.117476,-0.156387,-0.081697,132,
 d3_zeroshot,qwen27b_zeroshot_logprobs,kl_swap_diff,-0.01655,-0.025824,-0.007145,132,1906
 d3_zeroshot,qwen27b_zeroshot_verbalized,kl_diff,0.034926,0.010521,0.057432,132,1906
 d3_zeroshot,qwen27b_zeroshot_verbalized,kl_swap_diff,0.023157,0.014613,0.031727,132,1906
+rung3_d3,qwen27b_zeroshot_verbalized,kl_diff,-0.025129,-0.049267,-0.002996,132,1906
+rung3_d3,qwen27b_zeroshot_verbalized,kl_swap_diff,-0.020027,-0.02576,-0.0155,132,1906
+rung3_qwen4b,qwen27b_zeroshot_verbalized,kl_diff,0.001,-0.023918,0.023958,132,1906
+rung3_qwen4b,qwen27b_zeroshot_verbalized,kl_swap_diff,-0.017327,-0.023094,-0.012381,132,1906
+qwen27b_zeroshot_logprobs,uniform,kl_diff,0.018137,-0.032096,0.070289,132,1906
+qwen27b_zeroshot_logprobs,uniform,kl_swap_diff,0.048094,0.039914,0.057298,132,1906
 rung3_qwen4b_topline,rung3_qwen4b,kl_diff,-0.098854,-0.119129,-0.080603,132,1906
 rung3_qwen4b_topline,rung3_qwen4b,kl_swap_diff,-0.001395,-0.003925,0.00084,132,1906
 rung3_qwen4b_topline,rung3_d3,kl_diff,-0.072726,-0.089639,-0.058615,132,1906
