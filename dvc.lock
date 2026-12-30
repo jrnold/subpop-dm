@@ -2051,8 +2051,8 @@ stages:
       size: 9156
     - path: scripts/topline_swap.py
       hash: md5
-      md5: 5358e6ab8db1908ad3e57cbde435835c
-      size: 5286
+      md5: fe2f0640ead5a1f0f90a8254f0259277
+      size: 5449
     - path: src/subpopdm/cells.py
       hash: md5
       md5: 367a0fe31f75a08bcb91edc88106e4bc
@@ -2063,5 +2063,50 @@ stages:
     outs:
     - path: results/scores/topline_swap.csv
       hash: md5
-      md5: d3bdf9874cbc7d0b55107884cd9ac5ac
-      size: 3859
+      md5: 3723e60d171ae75853d912f6b23bf34a
+      size: 4518
+  direction_magnitude:
+    cmd: uv run --frozen python scripts/direction_magnitude.py
+    deps:
+    - path: data/processed/group_splits.parquet
+      hash: md5
+      md5: 806c744d48eb06524759edd4310106f9
+      size: 6375
+    - path: data/processed/item_splits.parquet
+      hash: md5
+      md5: a54755b615ba7498453ad8c6f9161012
+      size: 108740
+    - path: data/processed/items.parquet
+      hash: md5
+      md5: 8041b37cd05bc8b98a7a6bb3e142886d
+      size: 1073576
+    - path: data/processed/predictions
+      hash: md5
+      md5: 3cb7522d01aa563f27de2083dfaca635.dir
+      size: 55109359
+      nfiles: 34
+    - path: data/processed/shares.parquet
+      hash: md5
+      md5: cbd8b2f2bf16ba3ed271ac274c584bf0
+      size: 71064440
+    - path: requirements.lock
+      hash: md5
+      md5: 6209dd4140a814d159c7ee429869a757
+      size: 181012
+    - path: scripts/direction_magnitude.py
+      hash: md5
+      md5: df1461ee2ccc50ac3aeacd77d8535bcd
+      size: 5321
+    - path: scripts/group_decomposition.py
+      hash: md5
+      md5: 47845ef92d12e5b8a55d764abbc4c0ef
+      size: 9156
+    - path: src/subpopdm/cells.py
+      hash: md5
+      md5: 367a0fe31f75a08bcb91edc88106e4bc
+      size: 2109
+    outs:
+    - path: results/scores/direction_magnitude.csv
+      hash: md5
+      md5: f733527ffd4f40f7a1975ac84e95b11b
+      size: 75683

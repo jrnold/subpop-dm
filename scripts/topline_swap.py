@@ -37,6 +37,7 @@ MODELS = [
     "d3edge_zeroshot",
     "qwen27b_zeroshot_logprobs",
     "qwen27b_zeroshot_verbalized",
+    "uniform",
 ]
 # (a, b): the KL of a minus the KL of b, both after the swap.
 PAIRS = [
@@ -48,6 +49,9 @@ PAIRS = [
     ("rung3_d3edge", "rung3_qwen0_8b"),
     ("d3_zeroshot", "qwen27b_zeroshot_logprobs"),
     ("d3_zeroshot", "qwen27b_zeroshot_verbalized"),
+    ("rung3_d3", "qwen27b_zeroshot_verbalized"),
+    ("rung3_qwen4b", "qwen27b_zeroshot_verbalized"),
+    ("qwen27b_zeroshot_logprobs", "uniform"),
     ("rung3_qwen4b_topline", "rung3_qwen4b"),
     ("rung3_qwen4b_topline", "rung3_d3"),
     ("rung3_qwen4b_topline", "rung3_qwen27b"),
