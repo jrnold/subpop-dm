@@ -410,6 +410,23 @@ stages:
     - results/scores/group_difference_breakdown.csv:
         cache: false
 
+  # Direction and size of the group differences, and how fine-tuning changes them.
+  direction_magnitude:
+    cmd: uv run --frozen python scripts/direction_magnitude.py
+    deps:
+    - data/processed/predictions
+    - data/processed/shares.parquet
+    - data/processed/items.parquet
+    - data/processed/item_splits.parquet
+    - data/processed/group_splits.parquet
+    - requirements.lock
+    - scripts/direction_magnitude.py
+    - scripts/group_decomposition.py
+    - src/subpopdm/cells.py
+    outs:
+    - results/scores/direction_magnitude.csv:
+        cache: false
+
   # The cross-entropy (KL) version of group_decomposition, overall and by grouping variable.
   group_decomposition_ce:
     cmd: uv run --frozen python scripts/group_decomposition_ce.py
