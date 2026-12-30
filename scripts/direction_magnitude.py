@@ -6,9 +6,20 @@ grouping variable:
 - `direction` r: the noise-corrected correlation of predicted and observed gaps between groups.
 - `magnitude` m: the size of the predicted gaps relative to the true ones (1 = as large).
 
-For each pair (model, versus) it adds `direction_diff`, the change in r, and `magnitude_ratio`, m of
-the model over m of `versus`. Every model is scored on the cells all of them cover. Intervals: 95%,
-from 2,000 resamples of questions, the same draws for every model, so the changes are paired.
+The total noise-corrected Brier index is also split into four parts, in points of that index:
+
+- `points_overall_resolution`, `points_overall_calibration`: the average answer over groups.
+- `points_group_resolution`, `points_group_calibration`: the differences between groups.
+
+Each part's index is its resolution (the index after the best single rescaling, so what the model
+knows) minus its calibration loss, and the total weights the two by their share of a uniform
+guess's error. The calibration parts are the losses, as negative points, so the four add up to
+`points_total`.
+
+For each pair (model, versus) it adds `direction_diff`, the change in r, `magnitude_ratio`, m of
+the model over m of `versus`, and the change in each of the points as a `_diff`. Every model is
+scored on the cells all of them cover. Intervals: 95%, from 2,000 resamples of questions, the
+same draws for every model, so the changes are paired.
 
 Writes results/scores/direction_magnitude.csv: aggregates only.
 """
@@ -44,6 +55,18 @@ PAIRS = [
 ]
 
 
+def points(m: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """The Brier index and its four parts, from `group_decomposition.metrics`."""
+    group = m["diff_share"]
+    return {
+        "points_total": m["brier_index"],
+        "points_overall_resolution": (1 - group) * m["avg_resolution"],
+        "points_overall_calibration": -(1 - group) * m["avg_miscal"],
+        "points_group_resolution": group * m["diff_resolution"],
+        "points_group_calibration": -group * m["diff_miscal"],
+    }
+
+
 def table(
     df: pd.DataFrame, pairs: list[tuple[str, str]], *, n_boot: int = gd.B, seed: int = gd.SEED
 ) -> pd.DataFrame:
@@ -64,14 +87,17 @@ def table(
     # Row 0 is the estimate; the rest are the draws.
     m = gd.metrics(np.concatenate([sums.sum(0)[None], np.tensordot(w, sums, axes=1)]))
     r, size = m["diff_direction"], m["diff_magnitude"]
+    parts = points(m)
     cols = {}
     for j, model in enumerate(models):
         cols[(model, "", "direction")] = r[:, j]
         cols[(model, "", "magnitude")] = size[:, j]
+        cols.update({(model, "", k): x[:, j] for k, x in parts.items()})
     for a, b in pairs:
         i, j = models.index(a), models.index(b)
         cols[(a, b, "direction_diff")] = r[:, i] - r[:, j]
         cols[(a, b, "magnitude_ratio")] = size[:, i] / size[:, j]
+        cols.update({(a, b, f"{k}_diff"): x[:, i] - x[:, j] for k, x in parts.items()})
     rows = [(*key, x[0], *np.percentile(x[1:], [2.5, 97.5]), n) for key, x in cols.items()]
     names = ["model", "versus", "metric", "value", "lo", "hi", "n_questions"]
     return pd.DataFrame(rows, columns=names).round(4)

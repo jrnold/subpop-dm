@@ -2095,8 +2095,8 @@ stages:
       size: 181012
     - path: scripts/direction_magnitude.py
       hash: md5
-      md5: 658815a12ae02b12f1aff0fb1fbd7439
-      size: 4004
+      md5: df1461ee2ccc50ac3aeacd77d8535bcd
+      size: 5321
     - path: scripts/group_decomposition.py
       hash: md5
       md5: 47845ef92d12e5b8a55d764abbc4c0ef
@@ -2108,5 +2108,5 @@ stages:
     outs:
     - path: results/scores/direction_magnitude.csv
       hash: md5
-      md5: 67fec48c37eaeea769e8ffcac3fd7b1b
-      size: 18754
+      md5: f733527ffd4f40f7a1975ac84e95b11b
+      size: 75683

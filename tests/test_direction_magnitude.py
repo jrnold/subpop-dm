@@ -49,3 +49,16 @@ def test_questions_with_one_group_are_left_out():
     first = df[baselines.ITEM[0]] == "q00"
     df = df[~first | (df["group_id"] == 0)]
     assert set(dm.table(df, [], n_boot=5)["n_questions"]) == {11}
+
+
+def test_points_add_up_to_the_total():
+    df = frame({"right": 1, "double": 2, "half": 0.5})
+    t = dm.table(df, [("right", "double")], n_boot=5).set_index(["model", "versus", "metric"])
+    v = t["value"]
+    names = [f"{a}_{b}" for a in ("overall", "group") for b in ("resolution", "calibration")]
+    for key, end in [(("double", ""), ""), (("half", ""), ""), (("right", "double"), "_diff")]:
+        total = sum(v[(*key, f"points_{n}{end}")] for n in names)
+        assert np.isclose(total, v[(*key, f"points_total{end}")], atol=1e-3)
+    # Doubling the gaps costs calibration, not resolution.
+    assert np.isclose(v["right", "double", "points_group_resolution_diff"], 0, atol=1e-3)
+    assert v["right", "double", "points_group_calibration_diff"] > 1
